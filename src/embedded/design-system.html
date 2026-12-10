@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedSyn Design System</title><base href="/">
+<title>MedSyn Design System</title>
 <style>
 /* Layout idea: a documentation page. Sticky section nav on the left,
    one reading column, every rule shown on a pale grey specimen canvas with a caption under it. */
@@ -863,5 +863,5 @@ const links=[...document.querySelectorAll('nav.side a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});
 document.querySelectorAll('main>section').forEach(s=>io.observe(s));
 </script>
-</body>
+<style>#navLogo{display:none}</style><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(h.charAt(0)!=='#'){e.preventDefault();return}e.preventDefault();var t=h.length>1&&document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});</script></body>
 </html>

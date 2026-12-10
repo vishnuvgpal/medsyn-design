@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedSyn sample website</title><base href="/">
+<title>MedSyn sample website</title>
 <style>
 /* Layout idea: a documentation page. Sticky section nav on the left,
    one reading column, every rule shown on a pale grey specimen canvas with a caption under it. */
@@ -608,4 +608,4 @@ function logo(kind,variant,h){
 }
 document.querySelectorAll('[data-logo]').forEach(el=>{const [k,v]=el.dataset.logo.split(':');el.innerHTML=logo(k,v,el.dataset.h?+el.dataset.h:(el.classList.contains('appicon')?null:undefined))});
 document.querySelectorAll('.appicon svg').forEach(s=>{s.removeAttribute('width');s.removeAttribute('height')});
-</script></body></html>
+</script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(h.charAt(0)!=='#'){e.preventDefault();return}e.preventDefault();var t=h.length>1&&document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});</script></body></html>

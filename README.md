@@ -1,4 +1,4 @@
-# MedSyn Design Hub
+# MedSyn design
 
 One password-protected page that shows the MedSyn design: design system, web screens, and marketing.
 

@@ -36,7 +36,7 @@ const login = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>MedSyn Design Hub</title>
+<title>MedSyn design</title>
 <style>
 @font-face{font-family:"Inter";src:url("/fonts/inter-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Poppins";src:url("/fonts/poppins-latin-300-normal.woff2") format("woff2");font-weight:300;font-display:swap}
@@ -62,9 +62,9 @@ button:disabled{opacity:.6;cursor:wait}
 </head>
 <body>
 <form class="card" id="form" autocomplete="off">
-  <div class="brand"><img src="/favicon.svg" alt="" width="30" height="30"><span class="word">Med<b>Syn</b></span></div>
-  <h1>Design Hub</h1>
-  <p>Enter the password you were given to view the MedSyn designs.</p>
+  <div class="brand"><img src="/logo.svg" alt="MedSyn" height="34"></div>
+  <h1>MedSyn design</h1>
+  <p>Enter the password you were given to view the designs.</p>
   <label for="pw">Password</label>
   <input id="pw" type="password" autocomplete="current-password" autofocus required>
   <div class="err" id="err" role="alert"></div>

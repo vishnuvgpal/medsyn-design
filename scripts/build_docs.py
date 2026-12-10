@@ -82,7 +82,7 @@ logo_js = logo_js[:logo_js.index('const ANCHOR=')] + logo_js[logo_js.index("cons
 logo_js = re.sub(r'function lum\(h\).*?const f2=[^;]*;', '', logo_js, flags=re.S)
 marketing = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedSyn sample website</title><base href="/">
+<title>MedSyn sample website</title>
 {style}
 <style>html,body{{margin:0;padding:0;background:#FBFAF7}}.mkp-scroll{{height:auto;overflow:visible}}</style>
 </head><body><div class="mkp"style="border:0;border-radius:0;box-shadow:none"><div class="mkp-scroll">{src[m0:m1]}</div></div>
@@ -95,7 +95,6 @@ src = cut(src, '<section id="product">', '</main>')
 for link in ('product', 'marketing', 'platforms', 'decisions'):
     src = swap(src, f'  <a href="#{link}">{link.capitalize()}</a>\n', '', 1)
 src = swap(src, '  <h6>In use</h6>\n', '', 1)
-src = swap(src, '<title>MedSyn Design System</title>', '<title>MedSyn Design System</title><base href="/">', 1)
 src = re.sub(r'<link[^>]*fonts\.g(oogleapis|static)\.com[^>]*>\n?', '', src)
 src = src.replace('url("fonts/', 'url("/fonts/')
 marketing = marketing.replace('url("fonts/', 'url("/fonts/')
@@ -107,6 +106,15 @@ stub = ("<script>(function(){var find=document.getElementById.bind(document);"
         "document.getElementById=function(id){var e=find(id);if(!e){e=document.createElement('div');"
         "e.id=id;e.hidden=true;document.body.appendChild(e)}return e}})();</script>\n")
 src = src[:script_at] + stub + src[script_at:]
+
+# Inside a frame, a "#section" link would load the hub itself into the frame.
+# Scroll to the section instead.
+anchors = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');"
+           "if(!a)return;var h=a.getAttribute('href');if(h.charAt(0)!=='#'){e.preventDefault();return}"
+           "e.preventDefault();var t=h.length>1&&document.getElementById(h.slice(1));"
+           "if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});</script>")
+src = src.replace('</body>', '<style>#navLogo{display:none}</style>' + anchors + '</body>')  # the hub header already carries the logo
+marketing = marketing.replace('</body>', anchors + '</body>')
 
 for name, doc in (('design-system', src), ('marketing', marketing)):
     for word in ('MedAsk', 'Figma', '—', 'medask'):

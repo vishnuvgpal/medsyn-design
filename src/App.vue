@@ -28,9 +28,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHash))
   <div class="hub">
     <header class="hub-header">
       <div class="hub-brand">
-        <img src="/favicon.svg" alt="" width="26" height="26" />
-        <span class="hub-word">Med<b>Syn</b></span>
-        <span class="hub-sub">Design Hub</span>
+        <img src="/logo.svg" alt="MedSyn" height="28" />
       </div>
       <nav class="hub-tabs" aria-label="Sections">
         <button v-for="tab in TABS" :key="tab.id" :aria-current="active === tab.id ? 'page' : undefined" @click="open(tab.id)">
@@ -51,9 +49,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHash))
 .hub { display: flex; flex-direction: column; min-height: 100%; }
 .hub-header { position: sticky; top: 0; z-index: 20; height: var(--header-h); display: flex; align-items: center; gap: 32px; padding: 0 24px; background: #fff; border-bottom: 1px solid var(--n-200); }
 .hub-brand { display: flex; align-items: center; gap: 8px; flex: none; }
-.hub-word { font-family: "Poppins", sans-serif; font-weight: 300; font-size: 20px; color: var(--blue-600); letter-spacing: -0.01em; }
-.hub-word b { font-weight: 600; color: var(--teal-500); }
-.hub-sub { margin-left: 4px; padding-left: 12px; border-left: 1px solid var(--n-200); color: var(--n-600); font-weight: 500; }
+.hub-brand img { display: block; height: 28px; width: auto; }
 .hub-tabs { display: flex; gap: 4px; height: 100%; overflow-x: auto; scrollbar-width: none; }
 .hub-tabs::-webkit-scrollbar { display: none; }
 .hub-tabs button { border: 0; background: transparent; padding: 0 12px; height: 100%; font-weight: 500; color: var(--n-600); border-bottom: 2px solid transparent; white-space: nowrap; }

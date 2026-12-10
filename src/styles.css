@@ -1,0 +1,31 @@
+@font-face { font-family: "Inter"; src: url("/fonts/inter-variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+/* Values are the MedSyn tokens (tokens/tokens.json). The hub itself is light only. */
+:root {
+  --blue-50: #EDF3F6; --blue-100: #D9E5EC; --blue-600: #004F83; --blue-700: #00416B; --blue-900: #00263F;
+  --teal-50: #E8F5F4; --teal-500: #009589; --teal-700: #006860;
+  --n-25: #FCFCFD; --n-50: #F7F9FB; --n-100: #EFF1F7; --n-200: #E1E6ED; --n-300: #CBD3DD; --n-400: #98A4B3;
+  --n-500: #637589; --n-600: #4D5C6E; --n-700: #3A4756; --n-900: #141D28; --n-950: #0B1622;
+  --amber-50: #FFFAEB; --amber-200: #FEDF89; --amber-700: #B45309;
+  --shadow-sm: 0 1px 3px rgba(10,13,18,0.1), 0 1px 2px -1px rgba(10,13,18,0.1);
+  --shadow-xl: 0 20px 24px -4px rgba(10,13,18,0.08), 0 8px 8px -4px rgba(10,13,18,0.03), 0 3px 3px -1.5px rgba(10,13,18,0.04);
+  --header-h: 56px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 20px; color: var(--n-900); background: var(--n-50); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
+
+.seg { display: inline-flex; padding: 2px; background: var(--n-100); border-radius: 8px; gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 6px; font-weight: 500; color: var(--n-600); white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--n-900); box-shadow: var(--shadow-sm); }
+.seg button:disabled { opacity: 0.45; cursor: not-allowed; }
+.tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 12px; line-height: 18px; font-weight: 500; background: var(--amber-50); color: var(--amber-700); border: 1px solid var(--amber-200); white-space: nowrap; }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; }
+.page-title { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.page-lead { margin-top: 6px; color: var(--n-600); font-size: 16px; line-height: 24px; max-width: 720px; }
+@media (max-width: 640px) { .page { padding: 20px 16px 48px; } .page-title { font-size: 20px; line-height: 30px; } .page-lead { font-size: 14px; line-height: 20px; } }

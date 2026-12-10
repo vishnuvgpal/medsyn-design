@@ -1,0 +1,1575 @@
+[
+ {
+  "name": "Sign-in and onboarding",
+  "screens": [
+   {
+    "id": "A1",
+    "name": "Sign in",
+    "states": [
+     {
+      "id": "a1-default",
+      "label": "Default",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a1-email-error",
+      "label": "Email format error",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a1-wrong",
+      "label": "Wrong email or password",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a1-signing-in",
+      "label": "Signing in",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a1-offline",
+      "label": "Offline",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a1-google-only",
+      "label": "Account uses Google sign-in",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a1-google",
+      "label": "Google sign-in in progress",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A10",
+    "name": "Link Google to an existing account",
+    "states": [
+     {
+      "id": "a10-confirm",
+      "label": "Confirm",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a10-password",
+      "label": "Enter current password",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a10-error",
+      "label": "Wrong password",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "Forgot password",
+    "states": [
+     {
+      "id": "a2-default",
+      "label": "Enter email",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a2-email-error",
+      "label": "Email format error",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a2-sending",
+      "label": "Sending",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a2-sent",
+      "label": "Link sent",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a2-error",
+      "label": "Could not send",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A9",
+    "name": "Reset password (from the email link)",
+    "states": [
+     {
+      "id": "a9-checking",
+      "label": "Checking the link",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a9-default",
+      "label": "Default",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a9-short",
+      "label": "Too short",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a9-mismatch",
+      "label": "Do not match",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a9-saving",
+      "label": "Saving",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a9-expired",
+      "label": "Link expired",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a9-done",
+      "label": "Password changed",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A3",
+    "name": "Create account",
+    "states": [
+     {
+      "id": "a3-default",
+      "label": "Default",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a3-errors",
+      "label": "Field errors",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a3-creating",
+      "label": "Creating",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a3-google",
+      "label": "Google sign-up in progress",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A8",
+    "name": "Set MedSyn password (after Google)",
+    "states": [
+     {
+      "id": "a8-empty",
+      "label": "Empty",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a8-short",
+      "label": "Too short",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a8-mismatch",
+      "label": "Do not match",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a8-saving",
+      "label": "Saving",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A6",
+    "name": "Profile setup",
+    "states": [
+     {
+      "id": "a6-default",
+      "label": "Default",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a6-errors",
+      "label": "Field errors",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a6-saving",
+      "label": "Saving",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A5",
+    "name": "Access code",
+    "states": [
+     {
+      "id": "a5-empty",
+      "label": "Empty, button off",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a5-entered",
+      "label": "Entered",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a5-checking",
+      "label": "Checking",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a5-invalid",
+      "label": "Invalid code",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a5-inactive",
+      "label": "Code switched off",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a5-redeemed",
+      "label": "Email already used this code",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "a5-accepted",
+      "label": "Accepted",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Chat",
+  "screens": [
+   {
+    "id": "C1",
+    "name": "New chat",
+    "states": [
+     {
+      "id": "c1-default",
+      "label": "Default",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c1-typing",
+      "label": "Typing",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c1-first-time",
+      "label": "First time: all set message",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c1-modes",
+      "label": "Speed modes open",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c1-attachment",
+      "label": "With attachment",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c1-offline",
+      "label": "Offline",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "name": "Conversation",
+    "states": [
+     {
+      "id": "c2-waiting",
+      "label": "Waiting",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-thinking",
+      "label": "Thinking",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-done",
+      "label": "Complete",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-failed",
+      "label": "Failed, with Retry",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-attached",
+      "label": "Question with attached documents",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-reading",
+      "label": "Reading attached documents",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-non-medical",
+      "label": "Non-medical question",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-jump",
+      "label": "Scrolled up, jump to latest",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-followup",
+      "label": "Follow-up turn",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-mobile-1",
+      "label": "Mobile: scrolled to the answer and key points",
+      "views": [
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-mobile-2",
+      "label": "Mobile: scrolled to the key points and table",
+      "views": [
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-mobile-3",
+      "label": "Mobile: scrolled to the table and cautions",
+      "views": [
+       "mobile"
+      ]
+     },
+     {
+      "id": "c2-mobile-4",
+      "label": "Mobile: scrolled to the end, sources and follow-ups",
+      "views": [
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C15",
+    "name": "Summarise this chat",
+    "states": [
+     {
+      "id": "c15-writing",
+      "label": "Being written",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c15-ready",
+      "label": "Summary",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c15-failed",
+      "label": "Could not be written",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C9",
+    "name": "Menu (history and usage)",
+    "states": [
+     {
+      "id": "c9-filled",
+      "label": "History filled",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c9-empty",
+      "label": "Empty history",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c9-sections-folded",
+      "label": "Patients and Evidence folded",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c9-collapsed",
+      "label": "Menu collapsed to icons",
+      "views": [
+       "web"
+      ]
+     },
+     {
+      "id": "c9-loading",
+      "label": "Loading history",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c9-usage-low",
+      "label": "Usage low",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c9-row-menu",
+      "label": "Chat row menu",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c9-rename",
+      "label": "Renaming a chat",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c9-delete",
+      "label": "Delete a chat: confirm",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C3",
+    "name": "Conversation files panel",
+    "states": [
+     {
+      "id": "c3-docs",
+      "label": "Documents",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c3-uploading",
+      "label": "Uploading and failed",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c3-empty",
+      "label": "No documents yet",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C6",
+    "name": "Composer",
+    "states": [
+     {
+      "id": "c6-long",
+      "label": "Several lines",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c6-several",
+      "label": "Several attachments",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c6-uploading",
+      "label": "Uploading",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c6-failed",
+      "label": "Upload failed",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c6-drag",
+      "label": "Dragging a file over",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c6-scan",
+      "label": "Refused: scanned PDF too long",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c6-too-large",
+      "label": "Refused: file too large",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c6-wrong-type",
+      "label": "Refused: file type",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c6-in-progress",
+      "label": "Answer in progress",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C11",
+    "name": "Search evidence",
+    "states": [
+     {
+      "id": "c11-open",
+      "label": "Open, recent chats",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c11-results",
+      "label": "Results",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c11-searching",
+      "label": "Searching",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "c11-none",
+      "label": "No results",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Settings",
+  "screens": [
+   {
+    "id": "T8",
+    "name": "Log out",
+    "states": [
+     {
+      "id": "t8-menu",
+      "label": "Account menu open",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "t8-confirm",
+      "label": "Confirm",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "T2",
+    "name": "Profile",
+    "states": [
+     {
+      "id": "t2-view",
+      "label": "View",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "t2-editing",
+      "label": "Editing",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "t2-error",
+      "label": "Field errors",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "t2-saving",
+      "label": "Saving",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "t2-saved",
+      "label": "Saved",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "t2-appearance",
+      "label": "Appearance: dark",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "T5",
+    "name": "Subscription",
+    "states": [
+     {
+      "id": "t5-active",
+      "label": "Active",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "t5-none",
+      "label": "No active access",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "T9",
+    "name": "Legal and about",
+    "states": [
+     {
+      "id": "t9-list",
+      "label": "List",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "t9-terms",
+      "label": "Terms",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "t9-privacy",
+      "label": "Privacy",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "App shell",
+  "screens": [
+   {
+    "id": "S3",
+    "name": "No connection",
+    "states": [
+     {
+      "id": "s3-offline",
+      "label": "Offline banner (chat, composer disabled)",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "s3-back",
+      "label": "Back online",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S4",
+    "name": "Error pages",
+    "states": [
+     {
+      "id": "s4-404",
+      "label": "Page not found (404)",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "s4-generic",
+      "label": "Something went wrong (conversation could not load)",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "s4-server",
+      "label": "Server unavailable",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S5",
+    "name": "Session expired",
+    "states": [
+     {
+      "id": "s5-expired",
+      "label": "Signed out dialog",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S8",
+    "name": "Confirm dialog",
+    "states": [
+     {
+      "id": "s8-logout",
+      "label": "Normal (log out)",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "s8-reload",
+      "label": "Reload while an answer is being written",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S7",
+    "name": "Toast",
+    "states": [
+     {
+      "id": "s7-success",
+      "label": "Success",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "s7-error",
+      "label": "Error, with Retry",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Patients",
+  "screens": [
+   {
+    "id": "C9",
+    "name": "Menu (history and usage)",
+    "states": [
+     {
+      "id": "c9-collapsed-patient",
+      "label": "Menu collapsed, patient chat",
+      "views": [
+       "web"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "name": "Patients list",
+    "states": [
+     {
+      "id": "p1-list",
+      "label": "List",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p1-many",
+      "label": "More patients than the menu shows",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p1-empty",
+      "label": "No patients yet",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p1-loading",
+      "label": "Loading",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p1-search-open",
+      "label": "Search patients: open",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p1-search-results",
+      "label": "Search patients: results",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p1-search-none",
+      "label": "Search patients: no match",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "name": "New patient",
+    "states": [
+     {
+      "id": "p2-form",
+      "label": "Form",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p2-errors",
+      "label": "Field errors",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p2-saving",
+      "label": "Saving",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "name": "Patient detail",
+    "states": [
+     {
+      "id": "p3-chats",
+      "label": "Chats tab",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p3-reports",
+      "label": "Reports tab",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p3-visits",
+      "label": "Visit notes tab",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p3-reports-empty",
+      "label": "Reports empty",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p3-visits-empty",
+      "label": "Visit notes empty",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p3-chats-empty",
+      "label": "Chats empty",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "name": "Edit patient",
+    "states": [
+     {
+      "id": "p4-edit",
+      "label": "Form",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "name": "Report upload",
+    "states": [
+     {
+      "id": "p5-uploading",
+      "label": "Uploading",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p5-reading",
+      "label": "Reading the report",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p5-failed",
+      "label": "Failed, with Retry",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p5-refused",
+      "label": "Refused: wrong type or too large",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p5-delete",
+      "label": "Delete confirm",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "name": "Report viewer",
+    "states": [
+     {
+      "id": "p6-pdf",
+      "label": "PDF",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p6-image",
+      "label": "Image",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p6-loading",
+      "label": "Loading",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p6-failed",
+      "label": "Failed",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "name": "Add visit note",
+    "states": [
+     {
+      "id": "p7-add",
+      "label": "Empty",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p7-delete",
+      "label": "Delete confirm",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "name": "Patient chat",
+    "states": [
+     {
+      "id": "p8-chat",
+      "label": "With patient context",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P11",
+    "name": "Transcribe a consultation",
+    "states": [
+     {
+      "id": "p11-permission",
+      "label": "Microphone permission",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p11-denied",
+      "label": "Microphone blocked",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p11-recording",
+      "label": "Recording",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p11-paused",
+      "label": "Paused",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p11-minimised",
+      "label": "Minimised",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p11-processing",
+      "label": "Turning into text",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p11-failed",
+      "label": "Failed",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p11-review",
+      "label": "Review before saving",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p11-discard",
+      "label": "Discard confirm",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P15",
+    "name": "Report reading failed",
+    "states": [
+     {
+      "id": "p15-unreadable",
+      "label": "Could not read this file",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P16",
+    "name": "Patient context",
+    "states": [
+     {
+      "id": "p16-context",
+      "label": "Default",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p16-empty",
+      "label": "Empty patient",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p16-note",
+      "label": "Visit note opened over the chat",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p16-report",
+      "label": "Report opened over the chat",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P17",
+    "name": "Patient chat empty",
+    "states": [
+     {
+      "id": "p17-empty",
+      "label": "New chat",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P18",
+    "name": "Patient chat waiting",
+    "states": [
+     {
+      "id": "p18-waiting",
+      "label": "Waiting",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P19",
+    "name": "Patient chat failed",
+    "states": [
+     {
+      "id": "p19-failed",
+      "label": "Failed, with Retry",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P21",
+    "name": "Delete patient",
+    "states": [
+     {
+      "id": "p21-delete",
+      "label": "Confirm",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P22",
+    "name": "Edit visit note",
+    "states": [
+     {
+      "id": "p22-edit",
+      "label": "Form",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P23",
+    "name": "Patient pop-up",
+    "states": [
+     {
+      "id": "p23-chats",
+      "label": "Chats",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     },
+     {
+      "id": "p23-empty",
+      "label": "No chats yet",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S4",
+    "name": "Error pages",
+    "states": [
+     {
+      "id": "s4-patient",
+      "label": "Patient not found",
+      "views": [
+       "web",
+       "mobile"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

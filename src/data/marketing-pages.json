@@ -1,0 +1,132 @@
+[
+ {
+  "page": "Landing page",
+  "purpose": "Main entry, what MedSyn is, who it is for",
+  "pending": [
+   "Content",
+   "Design",
+   "Development"
+  ]
+ },
+ {
+  "page": "About us",
+  "purpose": "Company, team, clinical governance",
+  "pending": [
+   "Content",
+   "Design",
+   "Development"
+  ]
+ },
+ {
+  "page": "Contact us",
+  "purpose": "Enquiry form and contact details",
+  "pending": [
+   "Content",
+   "Design",
+   "Development",
+   "Form integration",
+   "Email integration"
+  ]
+ },
+ {
+  "page": "Blog listing",
+  "purpose": "List of articles",
+  "pending": [
+   "Design",
+   "Development",
+   "WordPress or CMS integration"
+  ]
+ },
+ {
+  "page": "Blog article",
+  "purpose": "Single article template",
+  "pending": [
+   "Content",
+   "Design",
+   "Development",
+   "WordPress or CMS integration"
+  ]
+ },
+ {
+  "page": "Specialty: Cardiology",
+  "purpose": "How MedSyn serves the specialty",
+  "pending": [
+   "Content",
+   "Design",
+   "Development"
+  ]
+ },
+ {
+  "page": "Specialty: Diabetology and endocrinology",
+  "purpose": "How MedSyn serves the specialty",
+  "pending": [
+   "Content",
+   "Design",
+   "Development"
+  ]
+ },
+ {
+  "page": "Specialty: Pulmonology",
+  "purpose": "How MedSyn serves the specialty",
+  "pending": [
+   "Content",
+   "Design",
+   "Development"
+  ]
+ },
+ {
+  "page": "Specialty: Internal medicine",
+  "purpose": "How MedSyn serves the specialty",
+  "pending": [
+   "Content",
+   "Design",
+   "Development"
+  ]
+ },
+ {
+  "page": "Specialty: Nephrology",
+  "purpose": "How MedSyn serves the specialty",
+  "pending": [
+   "Content",
+   "Design",
+   "Development"
+  ]
+ },
+ {
+  "page": "Specialty: Oncology",
+  "purpose": "How MedSyn serves the specialty",
+  "pending": [
+   "Content",
+   "Design",
+   "Development"
+  ]
+ },
+ {
+  "page": "For hospitals and sponsors",
+  "purpose": "Access codes and institutional use",
+  "pending": [
+   "Content",
+   "Design",
+   "Development",
+   "Form integration",
+   "Email integration"
+  ]
+ },
+ {
+  "page": "FAQ",
+  "purpose": "Common questions",
+  "pending": [
+   "Content",
+   "Design",
+   "Development"
+  ]
+ },
+ {
+  "page": "Terms of use, Privacy policy, Clinical disclaimer",
+  "purpose": "Legal pages",
+  "pending": [
+   "Approved legal text",
+   "Development"
+  ]
+ }
+]

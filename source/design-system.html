@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedAsk Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a documentation page. Sticky section nav on the left,
+   one reading column, every rule shown on a pale grey specimen canvas with a caption under it. */
+@font-face{font-family:"Inter";src:url("fonts/inter-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Roboto";src:url("fonts/roboto-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-wght-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/poppins-latin-300-normal.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/poppins-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/poppins-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --blue-25:#F7FAFB;--blue-50:#EDF3F6;--blue-100:#D9E5EC;--blue-200:#B2CADA;--blue-300:#80A7C1;--blue-400:#4C84A8;--blue-500:#1F6492;--blue-600:#004F83;--blue-700:#00416B;--blue-800:#003354;--blue-900:#00263F;--blue-950:#00192A;
+  --teal-25:#F5FBFA;--teal-50:#E8F5F4;--teal-100:#D1ECEA;--teal-200:#A6DAD6;--teal-300:#73C5BE;--teal-400:#38ACA3;--teal-500:#009589;--teal-600:#007D73;--teal-700:#006860;--teal-800:#00524B;--teal-900:#003F3A;--teal-950:#002A26;
+  --n-25:#FCFCFD;--n-50:#F7F9FB;--n-100:#EFF1F7;--n-200:#E1E6ED;--n-300:#CBD3DD;--n-400:#98A4B3;--n-500:#637589;--n-600:#4D5C6E;--n-700:#3A4756;--n-800:#232E3B;--n-900:#141D28;--n-950:#0B1622;
+  --ok:#2F7D32;--warn:#B45309;--err:#C8232C;
+  --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Newsreader",Georgia,serif;
+  --font-ios:-apple-system,"SF Pro Text","SF Pro Display",system-ui,sans-serif;
+  --font-android:"Roboto",system-ui,sans-serif;
+  --font-wordmark:"Poppins",sans-serif;
+  /* page chrome */
+  --page:#FFFFFF;--canvas:var(--n-50);--line:var(--n-200);--ink:var(--n-900);--ink2:var(--n-600);--ink3:var(--n-500);
+  --bad:#B42318;--bad-bg:#FEF3F2;--good:#2F7D32;--good-bg:#ECFDF3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue-400);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1280px;margin:0 auto}
+nav.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:28px 20px;border-right:1px solid var(--line)}
+nav.side .brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+nav.side .brand svg{height:30px;width:auto}
+nav.side h6{margin:18px 8px 6px;font-size:12px;line-height:18px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+nav.side a{display:block;padding:7px 10px;border-radius:6px;color:var(--n-700);text-decoration:none;font-size:14px;line-height:20px;font-weight:500}
+nav.side a:hover{background:var(--n-50)}
+nav.side a.on{background:var(--blue-50);color:var(--blue-700)}
+main{padding:0 40px 120px;min-width:0}
+section{padding-top:72px;max-width:920px}
+.eyebrow{font-size:14px;line-height:20px;font-weight:600;color:var(--blue-600);margin:0 0 8px}
+h1{font-size:44px;line-height:52px;letter-spacing:-.02em;font-weight:600;margin:0 0 16px;text-wrap:balance}
+h2{font-size:30px;line-height:38px;letter-spacing:-.01em;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:20px;line-height:30px;font-weight:600;margin:48px 0 6px}
+p{margin:0 0 16px;color:var(--ink2);max-width:68ch}
+p.lead{font-size:18px;line-height:28px}
+.rule{height:1px;background:var(--line);margin:72px 0 0;max-width:920px}
+.canvas{background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:32px;margin:16px 0 8px}
+.cap{font-size:14px;line-height:20px;color:var(--ink3);margin:0 0 8px;max-width:80ch}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h4{margin:0 0 4px;font-size:16px;line-height:24px;font-weight:600}
+.card p{font-size:14px;line-height:20px;margin:0}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--blue-50);color:var(--blue-700);font-weight:600;font-size:14px;align-items:center;justify-content:center;margin-bottom:12px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:18px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.good{background:var(--good-bg);color:var(--good)}
+.tag.info{background:var(--blue-50);color:var(--blue-700)}
+.tag.neutral{background:var(--n-100);color:var(--n-700)}
+.tile{border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:28px 20px;min-height:132px;position:relative;background:#fff}
+.tile svg{max-width:100%;height:auto}
+.tilecap{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:13px;line-height:18px;color:var(--ink2)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ba .lab{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.ba .lab.b{color:var(--bad)}.ba .lab.a{color:var(--good)}
+.tile.rej{outline:2px solid var(--bad);outline-offset:-2px;overflow:hidden}
+.tile.rej::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--bad) calc(50% - 1.5px),var(--bad) calc(50% + 1.5px),transparent calc(50% + 1.5px));pointer-events:none}
+.tile.rej::before,.pv.rej::before{content:"\2715  Rejected";position:absolute;top:8px;left:8px;z-index:2;background:var(--bad);color:#fff;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.tile.app{outline:2px solid var(--good);outline-offset:-2px}
+.tile.app::before{content:"\2713  Approved";position:absolute;top:8px;left:8px;z-index:2;background:var(--good);color:#fff;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.pv{position:relative}.pv.rej{padding-top:36px}
+/* logo playground */
+.bgchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px 6px 6px;font-size:14px;line-height:20px;font-weight:500;color:var(--n-700)}
+.chip i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.12);display:block}
+.chip[aria-pressed="true"]{border-color:var(--blue-600);box-shadow:0 0 0 3px var(--blue-100);color:var(--blue-700)}
+#stage{border-radius:12px;min-height:240px;display:flex;align-items:center;justify-content:center;padding:40px;border:1px solid var(--line);transition:background .2s}
+#stage svg{width:min(380px,90%);height:auto}
+#stage .plate{background:#fff;border-radius:12px;padding:20px 28px;display:flex}
+.readout{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:14px;font-size:14px;line-height:20px;color:var(--ink2)}
+.readout b{color:var(--ink);font-weight:600}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.15);vertical-align:-1px;margin-right:4px}
+.sizes{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.sizes figure{margin:0;text-align:center;font-size:12px;color:var(--ink3)}
+.sizes svg{display:block;margin:0 auto 8px}
+.icons{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.icons figure{margin:0;text-align:center;font-size:12px;line-height:18px;color:var(--ink3)}
+.appicon{width:88px;height:88px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;box-shadow:0 4px 12px rgba(11,22,34,.12)}
+.appicon svg{width:58%;height:auto}
+/* colour */
+.scale{display:grid;grid-template-columns:72px repeat(12,minmax(0,1fr));gap:4px;align-items:stretch;margin-bottom:10px}
+.scale .name{font-size:14px;font-weight:600;align-self:center}
+.sw{border:0;border-radius:8px;height:64px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;font-size:11px;line-height:14px;font-weight:600;position:relative;min-width:0}
+.sw .hx{font-weight:500;opacity:.85;font-size:10px;overflow:hidden;max-width:100%}
+.sw.anchor::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:currentColor}
+.sw[aria-pressed="true"]{outline:3px solid var(--n-900);outline-offset:2px}
+.detail{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.detail .big{height:96px;border-radius:10px;border:1px solid rgba(0,0,0,.08)}
+.detail h4{margin:0 0 2px;font-size:18px;line-height:28px}
+.detail .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.copy{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--n-700)}
+.checker{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end}
+.checker label{display:block;font-size:14px;font-weight:500;margin-bottom:6px;color:var(--n-700)}
+select{width:100%;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--n-300);border-radius:8px;background:#fff;color:var(--ink)}
+#ckOut{border-radius:10px;padding:20px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line)}
+#ckOut .s1{font-size:20px;line-height:30px;font-weight:600}
+#ckOut .s2{font-size:14px;line-height:20px}
+.budget{display:flex;height:44px;border-radius:8px;overflow:hidden;border:1px solid var(--line);font-size:13px;font-weight:600}
+.budget div{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pairs.c3{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pair{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pv{padding:18px 16px;display:flex;flex-direction:column;gap:2px;min-height:84px;justify-content:center}
+.pv b{font-size:18px;line-height:28px;font-weight:600}
+.pv span{font-size:13px;line-height:18px}
+.pm{padding:12px 16px 14px;font-size:13px;line-height:18px;color:var(--ink2);display:flex;flex-direction:column;gap:6px;align-items:flex-start;flex:1}
+.pm strong{color:var(--ink);font-weight:600}
+.pm .pw{flex:1}
+.lab-row{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;margin-bottom:12px}
+/* semantic theme for specimens */
+.theme{--bg:#fff;--surface:var(--n-50);--bd:var(--n-200);--bd2:var(--n-300);--bd3:var(--n-100);--tx:var(--n-900);--tx2:var(--n-700);--tx3:var(--n-600);--tx4:var(--n-500);--action:var(--blue-600);--action-h:var(--blue-700);--on-action:#fff;--link:var(--blue-600);--accent:var(--teal-500);--accent-tx:var(--teal-700);--accent-bg:var(--teal-50);--focus:var(--blue-400);
+  --warn-bg:#FFFAEB;--warn-tx:#B45309;--warn-ic:#DC6803;--err-bg:#FEF3F2;--err-tx:#C8232C;--err-ic:#C8232C;--err-solid:#C8232C;--ok-bg:#ECFDF3;--ok-tx:#2F7D32;--ok-ic:#2F7D32;--info-bg:var(--blue-50);--info-ic:var(--blue-600);--safety-bg:#FFFAEB;--cite-tint:var(--teal-100);--txb-bg:var(--blue-50);--txb-tx:var(--blue-700);--jr-bg:var(--n-100);--jr-tx:var(--n-700);--g-bg:var(--teal-50);--g-tx:var(--teal-700);
+  background:var(--bg);color:var(--tx)}
+.theme.dark{--bg:var(--n-950);--surface:var(--n-900);--bd:var(--n-800);--bd2:var(--n-700);--bd3:var(--n-800);--tx:var(--n-50);--tx2:var(--n-300);--tx3:var(--n-400);--tx4:var(--n-400);--action:var(--blue-300);--action-h:var(--blue-200);--on-action:var(--n-950);--link:var(--blue-200);--accent:var(--teal-300);--accent-tx:var(--teal-200);--accent-bg:rgba(56,172,163,.14);--focus:var(--blue-300);
+  --warn-bg:#4E1D09;--warn-tx:#FDB022;--warn-ic:#F79009;--err-bg:#55160C;--err-tx:#F97066;--err-ic:#F04438;--err-solid:#C8232C;--ok-bg:#053321;--ok-tx:#47CD89;--ok-ic:#17B26A;--info-bg:rgba(128,167,193,.14);--info-ic:var(--blue-300);--safety-bg:rgba(253,176,34,.12);--cite-tint:var(--teal-200);--txb-bg:var(--blue-200);--txb-tx:var(--blue-950);--jr-bg:var(--n-300);--jr-tx:var(--n-900);--g-bg:var(--teal-200);--g-tx:var(--teal-950)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:7px 14px;font-size:14px;font-weight:600;color:var(--n-600)}
+.seg button[aria-pressed="true"]{background:var(--n-100);color:var(--n-900)}
+.spec{border-radius:12px;border:1px solid var(--line);padding:28px;margin:16px 0 8px;display:grid;gap:28px}
+.spec .lbl{font-size:12px;line-height:18px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.rowx{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;border-radius:8px;padding:0 14px;font-size:14px;line-height:20px;font-weight:600;border:1px solid transparent}
+.btn.sm{height:36px;padding:0 12px}.btn.lg{height:44px;padding:0 16px;font-size:16px;line-height:24px}
+.btn.p{background:var(--action);color:var(--on-action)}
+.btn.s{background:var(--bg);color:var(--tx2);border-color:var(--bd2);box-shadow:0 1px 2px rgba(10,13,18,.05)}
+.btn.t{background:transparent;color:var(--link)}
+.btn.d{background:var(--err-solid);color:#fff}
+.inp{display:flex;align-items:center;height:40px;border:1px solid var(--bd2);background:var(--bg);color:var(--tx);border-radius:8px;padding:0 12px;font-size:16px;line-height:24px;min-width:240px;box-shadow:0 1px 2px rgba(10,13,18,.05)}
+.inp.f{border-color:var(--focus);box-shadow:0 0 0 4px color-mix(in srgb,var(--focus) 24%,transparent)}
+.inp span{color:var(--tx4)}
+.badge{font-size:12px;line-height:18px;font-weight:600;padding:2px 8px;border-radius:6px}
+.badge.g{background:var(--g-bg);color:var(--g-tx)}
+.badge.t{background:var(--txb-bg);color:var(--txb-tx)}
+.badge.j{background:var(--jr-bg);color:var(--jr-tx)}
+.pill{border:1px solid var(--bd);background:var(--bg);color:var(--tx2);border-radius:999px;padding:6px 12px;font-size:14px;line-height:20px;font-weight:500}
+sup.cite{color:var(--accent-tx);font-weight:600;font-size:11px;margin-left:1px}
+.callout{border-radius:8px;padding:12px 14px 12px 14px;display:flex;gap:10px;font-size:14px;line-height:20px;border-left:3px solid}
+.callout svg{flex:none;margin-top:2px}
+.callout b{display:block;font-weight:600}
+.callout.w{background:var(--warn-bg);color:var(--warn-tx);border-color:var(--warn-ic)}
+.callout.e{background:var(--err-bg);color:var(--err-tx);border-color:var(--err-ic)}
+.callout.n{background:var(--surface);color:var(--tx2);border-color:var(--bd2)}
+.callout.o{background:var(--ok-bg);color:var(--ok-tx);border-color:var(--ok-tx)}
+.blk{border-radius:12px;padding:14px 16px;margin-top:24px;color:var(--tx)}
+.spec .blk{margin-top:12px}.spec .blk:first-child{margin-top:0}
+.blk ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.blk li{position:relative;padding-left:18px;color:var(--tx);font-size:inherit;line-height:inherit}
+.blk li::before{content:"";position:absolute;left:4px;width:5px;height:5px;border-radius:50%}
+.spec .blk li{font-size:16px;line-height:24px}
+.blk h5{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;line-height:20px;font-weight:600;color:var(--tx)}
+.blk ul{gap:10px}
+.blk li::before{background:var(--blk-ic)!important;top:.72em}
+.blk .ct{background:var(--cite-tint)}
+.blk.k{background:var(--accent-bg);box-shadow:inset 3px 0 0 var(--accent);--blk-ic:var(--accent)}
+.blk.p{background:var(--info-bg);box-shadow:inset 3px 0 0 var(--info-ic);--blk-ic:var(--info-ic)}
+.blk.s{background:var(--safety-bg);box-shadow:inset 3px 0 0 var(--warn-ic);--blk-ic:var(--warn-ic)}
+.blk h5 svg{color:var(--blk-ic)}
+.ph .blk{margin-top:18px;padding:10px 12px}.ph .blk h5{font-size:13px;line-height:18px;margin-bottom:6px}
+/* type */
+.fontcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center}
+.fontcard .aa{font-size:72px;line-height:80px;color:var(--ink)}
+.fontcard .meta{font-family:var(--font-ui);font-size:13px;line-height:18px;color:var(--ink3);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fontcard .meta b{color:var(--ink);font-size:16px;line-height:24px;font-weight:600}
+.fontcard .smp{font-size:20px;line-height:30px;color:var(--ink)}
+.fontcard .sm2{font-size:14px;line-height:20px;color:var(--ink2);margin-top:4px}
+.dose{font-size:30px;line-height:40px;letter-spacing:.01em;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.dose small{display:block;font-family:var(--font-ui);font-size:13px;line-height:18px;color:var(--ink3);letter-spacing:0;margin-top:6px}
+.tscale{display:grid;gap:0}
+.tscale div{display:grid;grid-template-columns:120px 90px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.tscale div:last-child{border-bottom:0}
+.tscale span{font-size:13px;line-height:18px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.tscale span:first-child{color:var(--ink);font-weight:600}
+.tscale em{font-style:normal;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* spacing demo */
+.modal{background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(11,22,34,.10);width:100%;max-width:340px;margin:0 auto;text-align:center}
+.modal .t{font-size:18px;line-height:28px;font-weight:600}
+.modal .d{font-size:14px;line-height:20px;color:var(--ink2)}
+.modal .f{display:grid;grid-template-columns:1fr 1fr}
+.gapm{position:relative}
+.gapm::before{content:"";position:absolute;inset:0;border-top:1px dotted;border-bottom:1px dotted;opacity:.6}
+.gapm span{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:11px;line-height:12px;font-weight:600;background:#fff;padding:0 3px}
+.chaos .gapm{color:var(--bad)}.sys .gapm{color:var(--good)}
+.bars{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.bars figure{margin:0;text-align:center;font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.bars i{display:block;background:var(--blue-200);margin:0 auto 6px;border-radius:2px}
+.rads{display:flex;gap:20px;flex-wrap:wrap}
+.rads figure{margin:0;text-align:center;font-size:12px;line-height:18px;color:var(--ink3)}
+.rads b,.bars b{color:var(--ink);font-weight:600}
+.rads i{display:block;width:72px;height:72px;background:#fff;border:1.5px solid var(--blue-600);margin-bottom:8px}
+/* product mock */
+#product{max-width:1040px}
+#product>p,#product>h2,#product>h3,#product>.eyebrow{max-width:920px}
+.wa{border:1px solid var(--bd2);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;height:720px;font-size:15px;line-height:24px;box-shadow:0 12px 32px rgba(11,22,34,.08)}
+.wa svg{display:block;flex:none}
+.wa-chrome{display:flex;align-items:center;gap:6px;padding:9px 14px;background:var(--n-100);border-bottom:1px solid var(--n-200);font-size:12px;line-height:16px;color:var(--n-500)}
+.wa-chrome i{width:10px;height:10px;border-radius:50%;background:var(--n-300)}
+.wa-chrome span{margin-left:12px;background:#fff;border-radius:6px;padding:3px 12px;flex:1;max-width:320px}
+.wa-app{flex:1;min-height:0;display:grid;grid-template-columns:232px minmax(0,1fr)}
+.wa-sb{background:var(--surface);border-right:1px solid var(--bd);padding:16px 12px 12px;display:flex;flex-direction:column;gap:2px;min-height:0;font-size:14px;line-height:20px}
+.wa-sb .lg{padding:2px 6px 14px}
+.wa-new{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--action);color:var(--on-action);border-radius:8px;padding:9px 12px;font-weight:600;margin-bottom:10px}
+.wa-nav{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;color:var(--tx2);font-weight:500}
+.wa-nav.on{background:var(--bg);color:var(--tx);font-weight:600;box-shadow:inset 0 0 0 1px var(--bd)}
+.wa-nav.on svg{color:var(--action)}
+.wa-lbl{font-size:12px;line-height:18px;font-weight:600;color:var(--tx3);padding:14px 8px 4px}
+.wa-rc{padding:6px 8px;border-radius:6px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-rc.on{background:var(--bg);color:var(--tx);font-weight:500;box-shadow:inset 0 0 0 1px var(--bd)}
+.wa-foot{margin-top:auto;border-top:1px solid var(--bd);padding:12px 6px 0;display:flex;flex-direction:column;gap:10px}
+.wa-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg);position:relative}
+.wa-top{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--bd)}
+.wa-top h5{margin:0;font-size:15px;line-height:22px;font-weight:600;color:var(--tx);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-tb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd2);border-radius:8px;padding:6px 12px;font-size:13px;line-height:18px;font-weight:600;color:var(--tx2);white-space:nowrap}
+.wa-scroll{flex:1;min-height:0;overflow-y:auto;position:relative;scroll-behavior:smooth}
+.wa-col{max-width:680px;margin:0 auto;padding:28px 24px 32px}
+.wa-q{margin:0 0 24px auto;width:fit-content;max-width:80%;background:var(--surface);border:1px solid var(--bd);border-radius:16px 16px 4px 16px;padding:10px 16px;color:var(--tx)}
+.wa-who{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:600;color:var(--tx);margin-bottom:10px}
+.wa-who span{width:28px;height:28px;border-radius:50%;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.wa-comp{padding:0 24px 16px}
+.wa-box{max-width:680px;margin:0 auto;border:1px solid var(--bd2);border-radius:16px;padding:12px 12px 10px 16px;background:var(--bg);box-shadow:0 2px 8px rgba(11,22,34,.05)}
+.wa-box .in{color:var(--tx4);padding-bottom:10px}
+.wa-box .rw{display:flex;align-items:center;gap:8px;color:var(--tx2)}
+.wa-send{width:32px;height:32px;border-radius:8px;background:var(--action);color:var(--on-action);display:flex;align-items:center;justify-content:center}
+.wa-note{max-width:680px;margin:8px auto 0;text-align:center;font-size:12px;line-height:18px;color:var(--tx3)}
+/* the answer, shared by web and phone */
+.ans{color:var(--tx);display:flex;flex-direction:column}
+.ans p{margin:0;color:var(--tx);max-width:none;font-size:inherit;line-height:inherit}
+.ans-trace{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;color:var(--tx3);margin-bottom:12px}
+.ans h4{margin:24px 0 8px;font-size:14px;line-height:20px;font-weight:600;color:var(--tx)}
+.ans ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ans li{position:relative;padding-left:18px}
+.ans li::before{content:"";position:absolute;left:4px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--tx3)}
+.ct{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;margin-left:3px;border:0;border-radius:5px;background:var(--g-bg);color:var(--g-tx);font-size:11px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;vertical-align:2px;cursor:pointer;font-family:inherit}
+.ct:hover,.ct.on{background:var(--g-tx);color:var(--bg)}
+.ans-tbl{border:1px solid var(--bd);border-radius:10px;overflow-x:auto}
+.ans-tbl table{font-size:14px;line-height:20px;background:transparent;min-width:420px}
+.ans-tbl th{background:var(--surface);color:var(--tx3);border-color:var(--bd);padding:8px 12px}
+.ans-tbl td{color:var(--tx2);border-color:var(--bd);padding:10px 12px}
+.ans-tbl td:first-child{color:var(--tx);white-space:nowrap}
+.ans .callout{margin-top:24px;font-size:inherit;line-height:inherit;padding:14px 16px}
+.ans .callout ul{margin-top:6px}
+.ans .callout li::before{background:currentColor}
+.ans-src{margin-top:24px;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.ans-src .hd{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:14px;line-height:20px;font-weight:600;color:var(--tx);background:var(--surface);border-bottom:1px solid var(--bd)}
+.ans-src .hd span{margin-left:auto;font-weight:400;font-size:12px;color:var(--tx3)}
+.ans-src ol{margin:0;padding:0;list-style:none}
+.ans-src li{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--bd);transition:background .3s}
+.ans-src li:last-child{border-bottom:0}
+.ans-src li::before{display:none}
+.ans-src li.hl{background:var(--accent-bg);box-shadow:inset 3px 0 0 var(--accent)}
+.ans-src .n{flex:none;width:22px;height:22px;border-radius:6px;background:var(--g-bg);color:var(--g-tx);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ans-src .t{font-size:14px;line-height:20px;font-weight:600;color:var(--tx)}
+.ans-src .d{font-size:13px;line-height:18px;color:var(--tx2);margin:1px 0 6px}
+.ans-src .b{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ans-src .b a{font-size:12px;line-height:18px;font-weight:600;color:var(--link);text-decoration:none;margin-left:4px}
+.ans-act{display:flex;gap:4px;margin-top:14px;color:var(--tx3)}
+.ans-act .cp{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd2);border-radius:8px;padding:5px 10px;font-size:13px;line-height:18px;font-weight:600;color:var(--tx2)}
+.ans-fu{display:flex;flex-direction:column}
+.ans-fu span{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);color:var(--tx)}
+.ans-fu span:last-child{border-bottom:0}
+.ans-fu svg{color:var(--tx3)}
+.cpop{position:absolute;z-index:5;width:288px;background:var(--bg);border:1px solid var(--bd2);border-radius:12px;box-shadow:0 12px 32px rgba(11,22,34,.16);padding:12px 14px;display:none;font-size:13px;line-height:18px}
+.cpop.show{display:block}
+.cpop .t{font-size:14px;line-height:20px;font-weight:600;color:var(--tx);margin:6px 0 2px}
+.cpop .d{color:var(--tx2)}
+.cpop .j{margin-top:8px;color:var(--link);font-weight:600;font-size:12px}
+/* phone variant of the answer */
+.ph .ans h4{margin:18px 0 6px;font-size:13px;line-height:18px}
+.ph .ans .callout{margin-top:18px;padding:10px 12px;font-size:13px;line-height:19px}
+.ph .ans-src{margin-top:18px}
+.ph .ans-src .t{font-size:13px;line-height:18px}.ph .ans-src .d{font-size:12px;line-height:17px}
+.ph .ans-src li{padding:10px 12px;gap:10px}
+.ph .ans-tbl table{font-size:12.5px;line-height:18px;min-width:330px}
+.ph .ans-trace{font-size:12px}
+.ph .ans-fu span{padding:8px 0;font-size:13px;line-height:19px}
+.ph-body.scroll{overflow-y:auto;display:block;padding-bottom:12px;scroll-behavior:smooth}
+.ph-body.scroll .ph-q{margin:0 0 12px auto;width:fit-content}
+/* current-prototype look */
+.wa.old{font-family:"Manrope",var(--font-ui)}
+.wa.old .wa-sb{background:linear-gradient(180deg,#123A63,#0B2A4A);border-right:0;color:#C7D4E5}
+.wa.old .wa-nav,.wa.old .wa-rc{color:#C7D4E5}
+.wa.old .wa-lbl{color:#8FA6C2}
+.wa.old .wa-nav.on,.wa.old .wa-rc.on{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+.wa.old .wa-nav.on svg{color:#4DBDB5}
+.wa.old .wa-new{background:#2BA8A0}
+.wa.old .wa-foot{border-color:rgba(255,255,255,.14)}
+.wa.old .wa-foot .ph-bud,.wa.old .wa-foot .ph-user,.wa.old .wa-foot small{color:#C7D4E5}
+.wa.old .wa-q{background:#EEF8F7;border-color:#DEF1EF}
+.wa.old .ans-sum{background:rgba(238,248,247,.7);border-left:3px solid #2BA8A0;border-radius:8px;padding:14px 16px}
+.wa.old .ans h4{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8592A6;font-weight:700}
+.wa.old .ans li::before{background:#2BA8A0;width:6px;height:6px}
+.wa.old .ct{background:transparent;color:#1F8F87;vertical-align:super;font-size:10px;height:auto;min-width:0;padding:0 1px;margin-left:1px}
+.wa.old .ans-src .n{background:#EFF2F7;color:#5E6A7E;border-radius:50%}
+.wa.old .badge.g{background:#EEF8F7;color:#1F8F87;border-radius:999px}
+.wa.old .badge.j,.wa.old .badge.t{border-radius:999px}
+.wa.old .wa-send{background:#2BA8A0;border-radius:10px}
+.wa.old .wa-comp{background:#F7F9FC;border-top:1px solid #DFE4ED;padding-top:14px}
+.wa.old .blk{background:none;box-shadow:none;padding:0;border-radius:0}.wa.old .blk h5{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8592A6;font-weight:700}.wa.old .blk h5 svg{display:none}.wa.old .blk li::before{background:#2BA8A0!important;width:6px;height:6px}.wa.old .blk .ct{background:transparent}
+.wa.old .ans .callout.w{background:#FFF8E9;color:#7A5A00;border:1px solid #F7DB95;border-left:3px solid #A88224}
+@media (max-width:900px){.wa-app{grid-template-columns:1fr}.wa-sb{display:none}.wa{height:640px}.wa-col{padding:20px 16px}.wa-comp{padding:0 12px 12px}.wa-top .wa-tb.opt{display:none}}
+.phones{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.phones figure{margin:0}
+.phones figcaption{font-size:13px;line-height:18px;color:var(--ink3);text-align:center;margin-top:10px}
+.ph{width:256px;height:540px;border-radius:32px;border:7px solid var(--n-900);overflow:hidden;display:flex;flex-direction:column;font-size:14px;line-height:21px;position:relative;font-family:var(--font-ios)}
+.ph.theme.dark{border-color:var(--n-700)}
+.and .ph{font-family:var(--font-android)}
+.ph svg{display:block;flex:none}
+.ph-st{display:flex;justify-content:space-between;padding:8px 18px 2px;font-size:11px;line-height:16px;font-weight:600;color:var(--tx)}
+.ph-top{display:flex;align-items:center;gap:8px;padding:6px 10px 8px;color:var(--tx)}
+.ph-ib{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--tx2)}
+.ph-title{flex:1;min-width:0;text-align:center;font-weight:600;font-size:14px;line-height:20px;display:flex;justify-content:center;align-items:center;gap:4px;color:var(--tx)}
+.ph-title span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ph-body{flex:1;padding:6px 14px 0;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.ph-q{align-self:flex-end;max-width:86%;background:var(--surface);border:1px solid var(--bd);border-radius:16px 16px 4px 16px;padding:8px 12px;color:var(--tx)}
+.ph-a{color:var(--tx);display:flex;flex-direction:column;gap:10px}
+.ph-a p{margin:0;color:var(--tx);font-size:inherit;line-height:inherit}
+.ph-a .callout{font-size:13px;line-height:19px;padding:8px 10px}
+.ph-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ph-src{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd2);border-radius:999px;padding:3px 10px 3px 8px;font-size:12px;line-height:18px;font-weight:600;color:var(--tx2)}
+.ph-act{display:flex;gap:2px;color:var(--tx3);margin-left:auto}
+.ph-comp{margin:8px 10px 10px;border:1px solid var(--bd2);background:var(--surface);border-radius:20px;padding:10px 10px 8px 14px}
+.ph-in{color:var(--tx4);padding-bottom:8px}
+.ph-row{display:flex;align-items:center;gap:6px;color:var(--tx2)}
+.ph-mode{display:inline-flex;align-items:center;gap:3px;font-size:12px;line-height:18px;font-weight:600;border:1px solid var(--bd2);border-radius:999px;padding:3px 8px 3px 10px;color:var(--tx2)}
+.ph-send{width:30px;height:30px;border-radius:50%;background:var(--action);color:var(--on-action);display:flex;align-items:center;justify-content:center}
+.ph-home{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 12px;text-align:center}
+.ph-home h6{margin:0;font-size:20px;line-height:28px;font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.ph-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.ph-chips span{display:flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:12px;padding:8px 8px;white-space:nowrap;font-size:12.5px;line-height:18px;font-weight:500;color:var(--tx2);text-align:left}
+.ph-chips svg{color:var(--accent)}
+.ph-disc{text-align:center;font-size:10px;line-height:14px;color:var(--tx3);margin:-6px 10px 8px}
+.ph-sub{margin:-6px 0 0;font-size:13px;line-height:19px;color:var(--tx2);max-width:none}
+.ph-try{width:100%;text-align:left;margin-top:6px}
+.ph-try span{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd);font-size:13px;line-height:19px;color:var(--tx)}
+.ph-try svg{color:var(--tx3)}
+.ph-newc{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--action);color:var(--on-action);border-radius:8px;padding:8px;font-weight:600;font-size:13px;line-height:18px;margin-bottom:6px}
+.ph-rc.on{background:var(--surface);border-radius:6px;color:var(--tx);font-weight:500}
+.ph-scrim{position:absolute;inset:0;background:rgba(11,22,34,.45)}
+.ph-drawer{position:absolute;inset:0 16% 0 0;background:var(--bg);display:flex;flex-direction:column;padding:34px 12px 12px;gap:4px;border-right:1px solid var(--bd)}
+.ph-drawer .lg{padding:0 6px 10px}
+.ph-search{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--surface);border-radius:10px;padding:7px 10px;color:var(--tx3);font-size:13px;line-height:18px;margin-bottom:6px}
+.ph-nav{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;color:var(--tx2);font-weight:500}
+.ph-nav.on{background:var(--surface);color:var(--tx);font-weight:600}
+.ph-nav.on svg{color:var(--action)}
+.ph-lbl{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--tx3);padding:10px 8px 2px}
+.ph-rc{padding:5px 8px;color:var(--tx2);font-size:13px;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-foot{margin-top:auto;border-top:1px solid var(--bd);padding:10px 6px 0;display:flex;flex-direction:column;gap:8px}
+.ph-bud{font-size:11px;line-height:16px;color:var(--tx3)}
+.ph-bud i{display:block;height:4px;border-radius:2px;background:var(--bd);margin-top:4px;overflow:hidden}
+.ph-bud i::after{content:"";display:block;width:62%;height:100%;background:var(--accent)}
+.ph-user{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:var(--tx);font-weight:600}
+.ph-user small{display:block;font-weight:400;color:var(--tx3);font-size:11px;line-height:15px}
+.ph-av{width:28px;height:28px;border-radius:50%;background:var(--txb-bg);color:var(--txb-tx);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+/* sample marketing page, scoped */
+#marketing{max-width:1040px}
+#marketing>p,#marketing>h2,#marketing>h3,#marketing>.eyebrow,#marketing>.mk{max-width:920px}
+.mkp{border:1px solid var(--n-300);border-radius:12px;overflow:hidden;margin:0 auto;box-shadow:0 12px 32px rgba(11,22,34,.08);transition:max-width .25s}
+.mkp.m{max-width:390px;border-radius:28px;border:7px solid var(--n-900)}
+.mkp.m .wa-chrome{display:none}
+.mkp-scroll{height:720px;overflow-y:auto;container-type:inline-size}
+.mkp p{color:inherit;max-width:none}
+.mkp a{color:#004F83;text-decoration:none;cursor:default}
+.mkp h1,.mkp h2,.mkp h3{text-wrap:balance}
+.mk-serif{font-family:var(--font-display);font-weight:300;letter-spacing:-.01em;margin:0}
+.mk-lbl{font-size:12px;line-height:18px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.mk-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.mk-c{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;margin-left:3px;border-radius:5px;background:#E8F5F4;color:#006860;font-size:11px;font-weight:600;vertical-align:2px}
+.mk-card{background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(0,38,63,.12);padding:20px}
+.mk-chip{font-size:12px;line-height:18px;font-weight:600;padding:2px 8px;border-radius:6px}
+@container (max-width:1000px){.mkp-root h1.mk-serif{font-size:50px!important;line-height:56px!important}.mkp-root div[style*="padding:48px 40px"]{padding:32px 24px!important}}
+@container (max-width:720px){
+  .mkp-root{font-size:16px!important;line-height:24px!important}
+  .mkp-root h1.mk-serif{font-size:40px!important;line-height:46px!important}
+  .mkp-root h2.mk-serif,.mkp-root h3.mk-serif,.mkp-root p.mk-serif{font-size:30px!important;line-height:38px!important}
+  .mkp-root div.mk-serif{font-size:44px!important;line-height:52px!important}
+  .mkp-root header nav{display:none!important}
+  .mkp-root>.mk-sec[style*="padding"]{padding:56px 20px!important}
+  .mkp-root>.mk-sec>div[style*="max-width"]{padding:48px 20px!important;gap:32px!important}
+  .mkp-root header>div,.mkp-root footer>div{padding:14px 20px!important}
+  .mkp-root footer>div{padding:40px 20px!important}
+  .mkp-root .mk-sec p[style*="font-size:20px"]{font-size:17px!important;line-height:26px!important}
+  .mkp-root div[style*="padding:48px 40px"],.mkp-root div[style*="padding:40px 32px"]{padding:24px 16px!important}
+}
+/* marketing */
+.mk{background:#FBFAF7;border:1px solid var(--line);border-radius:12px;padding:44px 28px 0;text-align:center;overflow:hidden}
+.mk h5{font-family:var(--font-display);font-weight:400;font-size:44px;line-height:52px;letter-spacing:-.01em;margin:0 0 10px;color:var(--n-900);text-wrap:balance}
+.mk h5 i{color:var(--blue-600)}
+.mk p{margin:0 auto 20px;font-size:18px;line-height:28px}
+.mk .hero{margin:32px auto 0;max-width:640px;border-radius:20px 20px 0 0;padding:44px 24px 56px;background:linear-gradient(135deg,var(--teal-500),var(--blue-600))}
+.mk .box{background:#fff;border-radius:14px;padding:14px 16px;text-align:left;color:var(--n-500);box-shadow:0 8px 24px rgba(0,25,42,.18)}
+.mk .pl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.mk .pl span{background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;font-size:13px;line-height:18px;font-weight:500;color:var(--n-700)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px;background:#fff}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:16px 0 8px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;line-height:18px;font-weight:600;color:var(--ink3);background:var(--n-50)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;color:var(--ink)}
+td{color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--n-900);color:#fff;border-radius:8px;padding:8px 14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .15s}
+.toast.show{opacity:1}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  nav.side{position:sticky;top:0;height:auto;display:flex;gap:4px;overflow-x:auto;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line);background:#fff;z-index:5}
+  nav.side .brand,nav.side h6{display:none}
+  nav.side a{white-space:nowrap}
+  main{padding:0 16px 80px}
+  section{padding-top:48px}
+  h1{font-size:34px;line-height:42px}
+  .g2,.g3,.g4,.ba,.checker{grid-template-columns:1fr}
+  .g4.keep2{grid-template-columns:1fr 1fr}
+  .canvas,.spec{padding:16px}
+  .scale{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .scale .name{grid-column:1/-1}
+  .fontcard{grid-template-columns:1fr;gap:8px}
+  .web{grid-template-columns:1fr}.web .sb{display:none}
+  .tscale div{grid-template-columns:90px 70px 1fr}
+  .mk h5{font-size:32px;line-height:40px}
+  .detail{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="side" aria-label="Sections">
+  <div class="brand" id="navLogo"></div>
+  <h6>Start</h6>
+  <a href="#overview">Overview</a>
+  <h6>Brand</h6>
+  <a href="#logo">Logo</a>
+  <a href="#colour">Colour</a>
+  <a href="#type">Typography</a>
+  <h6>Foundations</h6>
+  <a href="#spacing">Spacing and radius</a>
+  <a href="#components">Components</a>
+  <h6>In use</h6>
+  <a href="#product">Product</a>
+  <a href="#marketing">Marketing</a>
+  <a href="#platforms">Platforms</a>
+  <a href="#decisions">Decisions</a>
+</nav>
+<main>
+
+<section id="overview">
+  <p class="eyebrow">Brand guidelines, revised draft · 29 Nov 2026</p>
+  <h1>MedAsk Design System</h1>
+  <p class="lead">One brand for a web app, two native apps and a marketing site. The mark, the blue and the green from the May 2025 logo guide stay. The rules around them are rebuilt so they hold on every background and every platform.</p>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card"><span class="num">1</span><h4>Two colours become two scales</h4><p>The current blue and green are the anchors. Lighter and darker steps do the jobs the anchors cannot: text, tints, hover, dark mode.</p></div>
+    <div class="card"><span class="num">2</span><h4>Contrast decides every pairing</h4><p>Text needs 4.5:1. Logos and icons need 3:1. Any version that fails is taken out of the guide.</p></div>
+    <div class="card"><span class="num">3</span><h4>One token file, every platform</h4><p>Colours, sizes, spacing and radius are named once. Fonts and navigation adapt to web, iOS and Android.</p></div>
+  </div>
+  <p class="cap" style="margin-top:16px">Logo variants on this page are recoloured from the vector artwork in the client's PDF to show the rules. Final files should be exported from the original source artwork. MedAsk and MedSyn share everything here except the wordmark.</p>
+</section>
+<div class="rule"></div>
+
+<section id="logo">
+  <p class="eyebrow">Brand</p>
+  <h2>Logo</h2>
+  <p>The mark works. Two of the approved colour versions do not, and there is nothing for dark screens, small sizes or app icons. This section replaces pages 6 to 16 of the current guide.</p>
+
+  <h3>Four lockups</h3>
+  <p>The current guide allows only the horizontal lockup. Square and narrow spaces need the other three.</p>
+  <div class="grid g4 keep2">
+    <div><div class="tile" data-logo="h:full"></div><div class="tilecap"><span>Horizontal</span><span class="tag info">Default</span></div></div>
+    <div><div class="tile" data-logo="s:full" data-h="96"></div><div class="tilecap"><span>Stacked</span><span class="tag neutral">New</span></div></div>
+    <div><div class="tile" data-logo="m:full" data-h="64"></div><div class="tilecap"><span>Mark only</span></div></div>
+    <div><div class="tile"><div class="appicon" style="border-radius:22%;background:linear-gradient(135deg,var(--teal-500),var(--blue-600))" data-logo="m:white"></div></div><div class="tilecap"><span>App icon</span><span class="tag neutral">New</span></div></div>
+  </div>
+
+  <h3>Try the logo on any background</h3>
+  <p>Pick a background. The page shows the one version allowed there and its weakest contrast. This is the whole rule: if a background is not listed, use the nearest one or put the logo on a plate.</p>
+  <div class="canvas">
+    <div class="bgchips" id="bgchips" role="group" aria-label="Background"></div>
+    <div id="stage"></div>
+    <div class="readout" id="readout"></div>
+  </div>
+
+  <h3>What changes from the current guide</h3>
+  <p>Three versions in the current guide are rejected because they fail the 3:1 minimum. Each has an approved replacement beside it.</p>
+  <div class="canvas">
+    <div class="ba">
+      <div><div class="lab b">Rejected: "Negative in Green", current guide p7</div><div class="tile rej" style="background:var(--teal-500)" data-logo="h:negGreen"></div><div class="tilecap"><span>Blue on green</span><span class="tag bad">2.31:1 fails</span></div></div>
+      <div><div class="lab a">Approved: all white on Teal 600</div><div class="tile app" style="background:var(--teal-600)" data-logo="h:white"></div><div class="tilecap"><span>White on Teal 600</span><span class="tag good">5.02:1 passes</span></div></div>
+    </div>
+    <div class="ba" style="margin-top:24px">
+      <div><div class="lab b">Rejected: "Negative in Blue", current guide p8</div><div class="tile rej" style="background:var(--blue-600)" data-logo="h:negBlue"></div><div class="tilecap"><span>Green strand on blue</span><span class="tag bad">2.31:1 fails</span></div></div>
+      <div><div class="lab a">Approved: reversed</div><div class="tile app" style="background:var(--blue-600)" data-logo="h:reversed"></div><div class="tilecap"><span>White and Teal 300</span><span class="tag good">4.28:1 passes</span></div></div>
+    </div>
+    <div class="ba" style="margin-top:24px">
+      <div><div class="lab b">Rejected: full-colour logo on dark</div><div class="tile rej" style="background:var(--n-950)" data-logo="h:full"></div><div class="tilecap"><span>Brand blue on a dark screen</span><span class="tag bad">2.12:1 fails</span></div></div>
+      <div><div class="lab a">Approved: reversed, dark UI</div><div class="tile app" style="background:var(--n-950)" data-logo="h:dark"></div><div class="tilecap"><span>White and Teal 300</span><span class="tag good">9.08:1 passes</span></div></div>
+    </div>
+  </div>
+
+  <h3>Size and clear space</h3>
+  <p>The current minimum is "50 px" with no dimension named. The fine weave of the mark starts to close up at small sizes, so the rule is now specific.</p>
+  <div class="canvas">
+    <div class="sizes" id="sizes"></div>
+  </div>
+  <p class="cap">Horizontal lockup: 24px high minimum. Mark alone: 20px minimum. At 16px the weave fills in, so a simplified small mark with heavier strokes and no gaps must be drawn for favicons. Clear space is half the mark height in product UI and the full mark height in marketing and print.</p>
+
+  <h3>App icons and the assistant avatar</h3>
+  <div class="canvas">
+    <div class="icons">
+      <figure><div class="appicon" style="border-radius:22%;background:var(--blue-600)" data-logo="m:white"></div>iOS<br>Blue 600</figure>
+      <figure><div class="appicon" style="border-radius:22%;background:linear-gradient(135deg,var(--teal-500),var(--blue-600))" data-logo="m:white"></div>iOS<br>Gradient</figure>
+      <figure><div class="appicon" style="border-radius:50%;background:var(--blue-600)" data-logo="m:white"></div>Android<br>adaptive</figure>
+      <figure><div class="appicon" style="border-radius:50%;background:var(--n-100)" data-logo="m:monoN"></div>Android<br>themed, mono</figure>
+      <figure><div class="appicon" style="width:56px;height:56px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:none" data-logo="m:full"></div>Assistant<br>light</figure>
+      <figure><div class="appicon" style="width:56px;height:56px;border-radius:50%;background:var(--n-900);box-shadow:none" data-logo="m:dark"></div>Assistant<br>dark</figure>
+    </div>
+  </div>
+  <p class="cap">The silver metallic bot icon from the current guide is dropped. The hero gradient runs at 135 degrees from Teal 500 to Blue 600 and is used only on the app icon and marketing heroes.</p>
+
+  <h3>The second brand name</h3>
+  <div class="canvas">
+    <div class="grid g2">
+      <div class="tile" data-logo="h:full"></div>
+      <div class="tile"><div style="display:flex;align-items:center;gap:12px"><span data-logo="m:full" data-h="56" style="display:flex"></span><span style="font-family:var(--font-wordmark);font-size:44px;line-height:1;color:var(--blue-600);font-weight:300;letter-spacing:-.01em">Med<b style="font-weight:600;color:var(--teal-500)">Syn</b></span></div></div>
+    </div>
+  </div>
+  <p class="cap">Same mark, same construction: "Med" in the light weight, the suffix in bold. The MedSyn wordmark here is live Poppins text as a sketch. It needs to be drawn as artwork and supplied in every lockup and colour version.</p>
+</section>
+<div class="rule"></div>
+
+<section id="colour">
+  <p class="eyebrow">Brand</p>
+  <h2>Colour</h2>
+  <p>The current palette is four flat colours. The revised palette is three scales with fixed jobs. Tap any swatch to see its value and what it is for. A dot marks a colour from the current guide.</p>
+  <div class="canvas">
+    <div id="scales"></div>
+    <div class="detail" id="detail"></div>
+  </div>
+
+  <h3>Who does what</h3>
+  <div class="grid g3">
+    <div class="card" style="border-top:4px solid var(--blue-600)"><h4>Blue acts</h4><p>Primary buttons, links, focus rings, selected states. One main blue action per view.</p></div>
+    <div class="card" style="border-top:4px solid var(--teal-500)"><h4>Teal marks evidence</h4><p>Citations, source badges, the assistant mark. Teal 500 for shapes, Teal 700 for text.</p></div>
+    <div class="card" style="border-top:4px solid var(--n-500)"><h4>Neutrals carry the screen</h4><p>Text, borders, surfaces. Built around the current Slate Grey and Cool Grey.</p></div>
+  </div>
+  <div class="canvas">
+    <div class="budget" aria-label="Share of a typical screen">
+      <div style="flex:88;background:var(--n-50);color:var(--n-700)">Neutrals, about 88%</div>
+      <div style="flex:8;background:var(--blue-600);color:#fff">Blue</div>
+      <div style="flex:4;background:var(--teal-500);color:#fff"></div>
+    </div>
+  </div>
+  <p class="cap">A rough colour budget for any product screen. The products you admire feel calm because they spend colour this sparingly.</p>
+
+  <h3>Tints and washes</h3>
+  <p>The brand is not limited to two solid colours. The light end of each scale gives soft surfaces, and two steps of one scale blended together give a wash. These carry the brand on large areas without costing legibility.</p>
+  <div class="grid g4 keep2">
+    <div><div class="tile" style="background:var(--teal-50);min-height:96px;border-color:var(--teal-100)"></div><div class="tilecap"><span>Teal 50 tint</span></div></div>
+    <div><div class="tile" style="background:var(--blue-50);min-height:96px;border-color:var(--blue-100)"></div><div class="tilecap"><span>Blue 50 tint</span></div></div>
+    <div><div class="tile" style="background:linear-gradient(135deg,var(--teal-50),var(--blue-100));min-height:96px"></div><div class="tilecap"><span>Soft wash</span></div></div>
+    <div><div class="tile" style="background:linear-gradient(135deg,var(--blue-600),var(--blue-800));min-height:96px;border:0"></div><div class="tilecap"><span>Deep wash</span></div></div>
+  </div>
+  <p class="cap">Tints: callouts, badges, selected rows. Soft wash: empty states, onboarding, marketing panels, with Neutral 900 text. Deep wash: dark hero sections, with white text. Gradients are for surfaces only, never text.</p>
+
+  <h3>Approved pairings</h3>
+  <p>Use these combinations and no others. One rule sits above them all: reading text is always neutral. Brand colour goes on small accents, fills and tints.</p>
+  <div class="canvas"><div class="lab-row"><span class="tag good">Use</span><span>Light surfaces</span></div><div class="pairs c3" id="pairL"></div>
+  <div class="lab-row" style="margin-top:24px"><span class="tag good">Use</span><span>Dark surfaces</span></div>
+  <p class="cap" style="margin-bottom:12px">On dark, colour reads weaker than its ratio suggests, so accents move up to the 200 tints and chips become light with dark labels. Brand-coloured text switches to near-white grey.</p>
+  <div class="pairs c3" id="pairD"></div></div>
+  <h3>Do not use</h3>
+  <p>These look on-brand and still fail. The first two are approved in the current guide.</p>
+  <div class="canvas"><div class="pairs" id="pairX"></div></div>
+
+  <h3>Semantic colours</h3>
+  <p>The current guide has none. A clinical product needs warning and error states that cannot be mistaken for brand colour. Each always carries an icon and a word.</p>
+  <div class="grid g2">
+    <div class="theme spec" style="margin:0;gap:12px" id="semL"></div>
+    <div class="theme dark spec" style="margin:0;gap:12px" id="semD"></div>
+  </div>
+  <p class="cap">Left: light mode. Right: dark mode. The success green is yellower than the brand teal on purpose, so the two are never confused.</p>
+</section>
+<div class="rule"></div>
+
+<section id="type">
+  <p class="eyebrow">Brand</p>
+  <h2>Typography</h2>
+  <p>The current guide sets everything in Poppins. Poppins stays inside the wordmark and leaves the product. Each platform uses the text face that reads best there, all on one size scale.</p>
+  <div class="grid" style="margin-top:16px">
+    <div class="fontcard" style="font-family:var(--font-ui)"><div class="aa" style="font-weight:600">Aa</div><div><div class="meta"><b>Inter</b><span class="tag info">Web app</span><span class="tag info">Marketing body</span></div><div class="smp">First-line antihypertensives in diabetes and CKD</div><div class="sm2" style="font-variant-numeric:tabular-nums">Ramipril 2.5 mg once daily · eGFR 45 mL/min/1.73 m² · K⁺ 5.1 mmol/L</div></div></div>
+    <div class="fontcard" style="font-family:var(--font-ios)"><div class="aa" style="font-weight:600">Aa</div><div><div class="meta"><b>SF Pro</b><span class="tag info">iOS app</span><span>System font. Shows as San Francisco on Apple devices only.</span></div><div class="smp">First-line antihypertensives in diabetes and CKD</div><div class="sm2">Ramipril 2.5 mg once daily · eGFR 45 mL/min/1.73 m² · K⁺ 5.1 mmol/L</div></div></div>
+    <div class="fontcard" style="font-family:var(--font-android)"><div class="aa" style="font-weight:500">Aa</div><div><div class="meta"><b>Roboto</b><span class="tag info">Android app</span><span>System font</span></div><div class="smp">First-line antihypertensives in diabetes and CKD</div><div class="sm2">Ramipril 2.5 mg once daily · eGFR 45 mL/min/1.73 m² · K⁺ 5.1 mmol/L</div></div></div>
+    <div class="fontcard" style="font-family:var(--font-display)"><div class="aa" style="font-weight:400">Aa</div><div><div class="meta"><b>Newsreader</b><span class="tag info">Marketing headlines</span><span class="tag neutral">Needs client sign-off</span></div><div class="smp" style="font-size:26px;line-height:34px">Evidence you can <i>cite</i>, in seconds</div><div class="sm2" style="font-family:var(--font-ui)">A display serif for warmth. Never used inside the product.</div></div></div>
+    <div class="fontcard" style="font-family:var(--font-wordmark)"><div class="aa" style="font-weight:300">Aa</div><div><div class="meta"><b>Poppins</b><span class="tag neutral">Wordmark only</span></div><div class="smp"><span style="font-weight:300">Med</span><span style="font-weight:600">Ask</span> <span style="font-weight:300;margin-left:16px">Med</span><span style="font-weight:600">Syn</span></div><div class="sm2" style="font-family:var(--font-ui)">Supplied as vector artwork, so nobody needs the font installed.</div></div></div>
+    <div class="fontcard" style="font-family:'Noto Sans Devanagari',var(--font-ui)"><div class="aa" style="font-weight:600">अ</div><div><div class="meta" style="font-family:var(--font-ui)"><b>Noto Sans Devanagari</b><span class="tag info">Hindi on web</span><span>Native apps use system fonts</span></div><div class="smp">मधुमेह और सीकेडी में पहली पंक्ति की दवाएँ</div></div></div>
+  </div>
+
+  <h3>Why not Poppins for clinical text</h3>
+  <p>Doctors read numbers all day: doses, lab values, blood pressure. In Poppins the figure 1 is easy to take for a lowercase l, and each digit has its own width, so numbers do not line up in a table.</p>
+  <div class="ba">
+    <div><div class="lab b">Current: Poppins</div><div class="dose" style="font-family:var(--font-wordmark)">Recheck in 1 to 2 weeks<small>The figure 1 is a thin stroke that reads like a lowercase l. Digits have different widths, so columns do not line up.</small><div style="display:grid;grid-template-columns:1fr 96px 96px 72px;gap:6px 0;font-size:18px;line-height:28px;letter-spacing:0;margin-top:14px;text-align:right"><span style="text-align:left;font-size:13px;line-height:28px;color:var(--ink3)">Date</span><span style="font-size:13px;line-height:28px;color:var(--ink3)">Systolic</span><span style="font-size:13px;line-height:28px;color:var(--ink3)">Diastolic</span><span style="font-size:13px;line-height:28px;color:var(--ink3)">Pulse</span><span style="text-align:left">1 Nov</span><span>141</span><span>91</span><span>71</span><span style="text-align:left">8 Nov</span><span>138</span><span>88</span><span>68</span><span style="text-align:left">15 Nov</span><span>111</span><span>71</span><span>101</span><span style="text-align:left">22 Nov</span><span>127</span><span>81</span><span>74</span></div></div></div>
+    <div><div class="lab a">Revised: Inter</div><div class="dose" style="font-family:var(--font-ui);font-feature-settings:'tnum','cv05'">Recheck in 1 to 2 weeks<small>The figure 1 has a clear flag. Every digit is the same width, so columns line up.</small><div style="display:grid;grid-template-columns:1fr 96px 96px 72px;gap:6px 0;font-size:18px;line-height:28px;letter-spacing:0;margin-top:14px;text-align:right"><span style="text-align:left;font-size:13px;line-height:28px;color:var(--ink3)">Date</span><span style="font-size:13px;line-height:28px;color:var(--ink3)">Systolic</span><span style="font-size:13px;line-height:28px;color:var(--ink3)">Diastolic</span><span style="font-size:13px;line-height:28px;color:var(--ink3)">Pulse</span><span style="text-align:left">1 Nov</span><span>141</span><span>91</span><span>71</span><span style="text-align:left">8 Nov</span><span>138</span><span>88</span><span>68</span><span style="text-align:left">15 Nov</span><span>111</span><span>71</span><span>101</span><span style="text-align:left">22 Nov</span><span>127</span><span>81</span><span>74</span></div></div></div>
+  </div>
+
+  <h3>One size scale</h3>
+  <p>The same scale as the Figma kit. The numbers are px on web, pt on iOS and sp on Android.</p>
+  <div class="canvas" style="background:#fff"><div class="tscale" id="tscale"></div></div>
+</section>
+<div class="rule"></div>
+
+<section id="spacing">
+  <p class="eyebrow">Foundations</p>
+  <h2>Spacing and radius</h2>
+  <p>The current guide has no spacing rules, so every screen invents its own. A fixed scale removes the guessing.</p>
+  <div class="canvas">
+    <div class="ba">
+      <div class="chaos"><div class="lab b">Without a scale</div><div id="modalA"></div></div>
+      <div class="sys"><div class="lab a">On the 4-point scale</div><div id="modalB"></div></div>
+    </div>
+  </div>
+  <p class="cap">Same content. The left uses whatever looked right on the day. The right uses only values from the scale below.</p>
+  <h3>Spacing scale</h3>
+  <p>The names are the Figma kit's and the code's: <b>spacing-xl</b> is 16 in both.</p>
+  <div class="canvas"><div class="bars" id="bars"></div></div>
+  <h3>Radius</h3>
+  <p>Five steps are used on MedAsk screens. The name above each value is the one in the Figma kit and in code.</p>
+  <div class="canvas"><div class="rads">
+    <figure><i style="border-radius:6px"></i><b>sm</b> · 6<br>Badges</figure>
+    <figure><i style="border-radius:8px"></i><b>md</b> · 8<br>Buttons, inputs</figure>
+    <figure><i style="border-radius:12px"></i><b>xl</b> · 12<br>Cards, answer blocks</figure>
+    <figure><i style="border-radius:16px"></i><b>2xl</b> · 16<br>Modals, sheets</figure>
+    <figure><i style="border-radius:999px"></i><b>full</b><br>Pills, avatars</figure>
+  </div></div>
+</section>
+<div class="rule"></div>
+
+<section id="components">
+  <p class="eyebrow">Foundations</p>
+  <h2>Components</h2>
+  <p>A small sample built only from the tokens above. Switch the mode: every colour changes, no component is redrawn. That is what the token layer buys.</p>
+  <div class="seg" role="group" aria-label="Mode"><button id="mL" aria-pressed="true">Light</button><button id="mD" aria-pressed="false">Dark</button></div>
+  <div class="theme spec" id="spec">
+    <div><div class="lbl">Buttons</div><div class="rowx"><button class="btn p">Ask MedAsk</button><button class="btn s">Summarise</button><button class="btn t">View sources</button><button class="btn d">Deactivate</button></div><div class="rowx" style="margin-top:12px;align-items:flex-end"><button class="btn p sm">Small · 36</button><button class="btn p">Medium · 40</button><button class="btn p lg">Large · 44</button><span style="font-size:13px;line-height:18px;color:var(--tx3)">8px corners. Large is used for the actions in a modal.</span></div></div>
+    <div><div class="lbl">Input, resting and focused · 40 high</div><div class="rowx"><div class="inp"><span>Ask a clinical question</span></div><div class="inp f">Anticoagulation in AF with CKD</div></div></div>
+    <div><div class="lbl">Source badges and citations</div><div class="rowx"><span class="badge g">Guideline</span><span class="badge t">Textbook</span><span class="badge j">Journal</span><span class="badge j">Global</span><span class="badge j">Rank 1</span></div>
+      <p style="color:var(--tx);margin:14px 0 0;font-size:16px;line-height:24px">Do not combine an ACE inhibitor with an ARB.<button type="button" class="ct">1</button> Add an SGLT2 inhibitor early.<button type="button" class="ct">2</button><button type="button" class="ct">3</button></p></div>
+    <div><div class="lbl">Answer blocks</div><div class="grid" style="gap:0"><section class="blk k" aria-label="Key points"><h5><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>Key points</h5><ul><li>Start an ACE inhibitor or an ARB, never both.<button type="button" class="ct">1</button></li></ul></section><section class="blk p" aria-label="For this patient"><h5><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>For this patient</h5><ul><li>At 65 with diabetes and CKD, add an SGLT2 inhibitor early.<button type="button" class="ct">3</button></li></ul></section><section class="blk s" aria-label="Safety and caveats"><h5><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Safety and caveats</h5><ul><li>Recheck creatinine and potassium at one to two weeks.<button type="button" class="ct">1</button></li></ul></section></div></div>
+    <div><div class="lbl">Alerts</div><div class="grid" style="gap:10px">
+      <div class="callout w"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Safety</b>Recheck creatinine and potassium 1 to 2 weeks after starting.</div></div>
+      <div class="callout e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div><b>Contraindicated</b>RAAS blockade in pregnancy.</div></div>
+      <div class="callout n"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><div><b>No evidence found</b>Your library does not cover this question.</div></div>
+    </div></div>
+    <div><div class="lbl">Follow-up chips</div><div class="rowx"><span class="pill">What if eGFR is below 30?</span><span class="pill">Compare chlorthalidone and HCTZ</span></div></div>
+  </div>
+  <p class="cap">Meaning is never carried by colour alone: each badge has a label and each block and alert has an icon and a title. Text inside a block stays neutral; the tone sits on the bar, the icon and the bullets. Red is reserved for "do not" statements so it keeps its force.</p>
+  <h3>Same names in Figma and code</h3>
+  <p>Every role has one name. The Figma kit variable, the CSS variable and the Tailwind class say the same thing, so a designer and a developer never translate.</p>
+  <div class="tw"><table><tr><th>Role</th><th>Figma variable and CSS variable</th><th>Light</th><th>Dark</th></tr><tr><td>Text, primary</td><td><code style="font-size:13px;color:var(--ink)">text-primary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#141D28,#141D28),#FFFFFF"></span> Neutral 900</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#F7F9FB,#F7F9FB),#0B1622"></span> Neutral 50</td></tr><tr><td>Text, secondary</td><td><code style="font-size:13px;color:var(--ink)">text-secondary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#3A4756,#3A4756),#FFFFFF"></span> Neutral 700</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#CBD3DD,#CBD3DD),#0B1622"></span> Neutral 300</td></tr><tr><td>Text, tertiary</td><td><code style="font-size:13px;color:var(--ink)">text-tertiary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#4D5C6E,#4D5C6E),#FFFFFF"></span> Neutral 600</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#98A4B3,#98A4B3),#0B1622"></span> Neutral 400</td></tr><tr><td>Icons and placeholders</td><td><code style="font-size:13px;color:var(--ink)">text-quaternary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#637589,#637589),#FFFFFF"></span> Neutral 500</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#98A4B3,#98A4B3),#0B1622"></span> Neutral 400</td></tr><tr><td>Page</td><td><code style="font-size:13px;color:var(--ink)">bg-primary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#FFFFFF,#FFFFFF),#FFFFFF"></span> White</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#0B1622,#0B1622),#0B1622"></span> Neutral 950</td></tr><tr><td>Sidebar and panels</td><td><code style="font-size:13px;color:var(--ink)">bg-secondary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#F7F9FB,#F7F9FB),#FFFFFF"></span> Neutral 50</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#141D28,#141D28),#0B1622"></span> Neutral 900</td></tr><tr><td>Hover and selected</td><td><code style="font-size:13px;color:var(--ink)">bg-tertiary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#EFF1F7,#EFF1F7),#FFFFFF"></span> Neutral 100</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#232E3B,#232E3B),#0B1622"></span> Neutral 800</td></tr><tr><td>Strong border, inputs</td><td><code style="font-size:13px;color:var(--ink)">border-primary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#CBD3DD,#CBD3DD),#FFFFFF"></span> Neutral 300</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#3A4756,#3A4756),#0B1622"></span> Neutral 700</td></tr><tr><td>Default border</td><td><code style="font-size:13px;color:var(--ink)">border-secondary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#E1E6ED,#E1E6ED),#FFFFFF"></span> Neutral 200</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#232E3B,#232E3B),#0B1622"></span> Neutral 800</td></tr><tr><td>Faint border</td><td><code style="font-size:13px;color:var(--ink)">border-tertiary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#EFF1F7,#EFF1F7),#FFFFFF"></span> Neutral 100</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#232E3B,#232E3B),#0B1622"></span> Neutral 800</td></tr><tr><td>Primary button</td><td><code style="font-size:13px;color:var(--ink)">button-primary-bg</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#004F83,#004F83),#FFFFFF"></span> Blue 600, white label</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#80A7C1,#80A7C1),#0B1622"></span> Blue 300, Neutral 950 label</td></tr><tr><td>Focus ring</td><td><code style="font-size:13px;color:var(--ink)">focus-ring</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#4C84A8,#4C84A8),#FFFFFF"></span> Blue 400</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#80A7C1,#80A7C1),#0B1622"></span> Blue 300</td></tr><tr><td>Citation chip, guideline badge</td><td><code style="font-size:13px;color:var(--ink)">bg-badge-guideline</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#E8F5F4,#E8F5F4),#FFFFFF"></span> Teal 50, Teal 700 label</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#A6DAD6,#A6DAD6),#0B1622"></span> Teal 200, Teal 950 label</td></tr><tr><td>Key points block</td><td><code style="font-size:13px;color:var(--ink)">bg-accent-subtle</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#E8F5F4,#E8F5F4),#FFFFFF"></span> Teal 50</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(rgba(56,172,163,.14),rgba(56,172,163,.14)),#0B1622"></span> Teal 400 at 14%</td></tr><tr><td>For this patient block</td><td><code style="font-size:13px;color:var(--ink)">bg-info</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#EDF3F6,#EDF3F6),#FFFFFF"></span> Blue 50</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(rgba(128,167,193,.14),rgba(128,167,193,.14)),#0B1622"></span> Blue 300 at 14%</td></tr><tr><td>Safety and caveats block</td><td><code style="font-size:13px;color:var(--ink)">bg-safety</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#FFFAEB,#FFFAEB),#FFFFFF"></span> Warning 50</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(rgba(253,176,34,.12),rgba(253,176,34,.12)),#0B1622"></span> Warning 400 at 12%</td></tr><tr><td>Warning text</td><td><code style="font-size:13px;color:var(--ink)">text-warning-primary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#B45309,#B45309),#FFFFFF"></span> Warning 700, #B45309</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#FDB022,#FDB022),#0B1622"></span> Warning 400, #FDB022</td></tr><tr><td>Error text</td><td><code style="font-size:13px;color:var(--ink)">text-error-primary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#C8232C,#C8232C),#FFFFFF"></span> Error 600, #C8232C</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#F97066,#F97066),#0B1622"></span> Error 400, #F97066</td></tr><tr><td>Success text</td><td><code style="font-size:13px;color:var(--ink)">text-success-primary</code></td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#2F7D32,#2F7D32),#FFFFFF"></span> Success 600, #2F7D32</td><td style="white-space:nowrap"><span class="dot" style="background:linear-gradient(#47CD89,#47CD89),#0B1622"></span> Success 400, #47CD89</td></tr></table></div>
+  <p class="cap">A selection. The kit holds the full set, and each variable shows its CSS name in Figma's code panel.</p>
+</section>
+<div class="rule"></div>
+
+<section id="product">
+  <p class="eyebrow">In use</p>
+  <h2>Product</h2>
+  <p>The full answer screen at real size, with a complete question and answer. Scroll inside it, hover a citation, click one. Switch between the current prototype's look and the revised system.</p>
+  <div class="seg" role="group" aria-label="Version"><button id="vOld" aria-pressed="false">Current prototype</button><button id="vNew" aria-pressed="true">Revised</button></div>
+  <div class="canvas" style="padding:16px">
+    <div class="wa theme" id="web"></div>
+    <p class="cap" id="webCap" style="margin:12px 4px 0"></p>
+  </div>
+  <h3>How citations work</h3>
+  <div class="grid g3">
+    <div class="card"><h4>1. A numbered chip in the sentence</h4><p>Each claim carries a small teal chip with its source number. It sits on the claim it supports, never at the end of a paragraph.</p></div>
+    <div class="card"><h4>2. Hover for the source</h4><p>On web, pointing at a chip shows the source title, pages and type without leaving the sentence. Try it in the screen above.</p></div>
+    <div class="card"><h4>3. Click to jump</h4><p>Clicking a chip scrolls to that entry in the Sources list and highlights it. On the phone, a tap does the same.</p></div>
+  </div>
+
+  <h3>Native apps</h3>
+  <p>A chat app first, limited to what Phase 0 ships: a menu button, the conversation, and the ask box. Question and answer are the same text size. The bubble separates them, not the size. The layout is identical on iOS and Android, and only the typeface changes.</p>
+  <div class="seg" role="group" aria-label="Platform"><button id="pfI" aria-pressed="true">iOS · SF Pro</button><button id="pfA" aria-pressed="false">Android · Roboto</button></div>
+  <div class="canvas">
+    <div class="lab-row"><span>Light</span></div>
+    <div class="phones" id="phL"></div>
+    <div class="lab-row" style="margin-top:28px"><span>Dark</span></div>
+    <div class="phones" id="phD"></div>
+    <div class="tw" style="margin:24px 0 0"><table><tr><th>Element</th><th>Rule</th></tr>
+      <tr><td>Conversation</td><td>The Conversation screen scrolls and holds the complete answer: summary, key points, table, safety, sources and follow-ups.</td></tr>
+      <tr><td>Question and answer</td><td>Both Text md, 16 / 24 in the app. The question sits in a neutral bubble on the right. The answer has no bubble.</td></tr>
+      <tr><td>Top bar</td><td>Menu on the left, conversation title in the middle, new chat on the right.</td></tr>
+      <tr><td>New chat screen</td><td>One prompt. No feature tiles and no grid of cards. A greeting, one line on what MedAsk searches, and the ask box.</td></tr>
+      <tr><td>Starter questions</td><td>The backend's starter prompts appear as two or three plain rows under "Try asking". They are examples, so they look like text, not like features. For a doctor with history, the same rows show recent conversations instead.</td></tr>
+      <tr><td>Menu</td><td>What the product has today: New chat, Search, history grouped Today, This week and Older, today's usage, and the profile footer leading to Account settings.</td></tr>
+      <tr><td>Ask box</td><td>Always at the bottom. Attach a photo or PDF, speed mode, send. Send is the only solid blue element on the screen. The disclaimer sits under it on every screen.</td></tr>
+      <tr><td>Dark mode</td><td>Neutral 950 page, Neutral 900 for bubbles and the ask box, light chips with dark labels, Teal 200 citation numbers.</td></tr>
+      <tr><td>Icons</td><td>One outline set, 24px grid, 2px rounded stroke, never without a label in navigation.</td></tr>
+    </table></div>
+  </div>
+  <p class="cap">Mock-ups are drawn at about two-thirds of real size, so 16px text appears here at 14px.</p>
+</section>
+<div class="rule"></div>
+
+<section id="marketing">
+  <p class="eyebrow">In use</p>
+  <h2>Marketing</h2>
+  <p>The two expressive elements, the display serif and the gradient, live here and nowhere else. The ask box is the hero, as it is on Heidi's homepage.</p>
+  <div class="mk">
+    <h5>Evidence you can <i>cite</i>, in seconds</h5>
+    <p>Clinical answers drawn from the guidelines you already trust.</p>
+    <div class="rowx" style="justify-content:center"><span class="btn p theme" style="background:var(--blue-600);color:#fff">Get MedAsk</span><span class="btn theme" style="background:var(--blue-50);color:var(--blue-700)">Book a demo</span></div>
+    <div class="hero"><div class="box">Ask a clinical question</div><div class="pl"><span>Your guideline library</span><span>PubMed</span><span>Every claim cited</span></div></div>
+  </div>
+  <p class="cap">Warm white page (#FBFAF7), Newsreader headline with one italic word in Blue 600, Inter for everything else, the gradient used once.</p>
+  <h3>Sample marketing page</h3>
+  <p>A full specialty page, scrollable inside the frame. It is responsive: on a phone it shows the mobile layout, and on a desktop you can switch to the mobile width to compare. Marketing may look different from the app, so it uses tinted sections, the serif and larger type. Bracketed text is placeholder copy.</p>
+  <div class="seg" role="group" aria-label="Width"><button id="mkW" aria-pressed="true">Web</button><button id="mkM" aria-pressed="false">Mobile</button></div>
+  <div class="canvas" style="padding:16px">
+    <div class="mkp" id="mkp"><div class="wa-chrome"><i></i><i></i><i></i><span>medask.example/specialties/cardiology</span></div><div class="mkp-scroll">
+<div class="mkp-root" style="background:#FBFAF7;color:#141D28;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:28px">
+
+<div style="background:#00263F;color:#fff;text-align:center;font-size:14px;line-height:20px;padding:10px 16px">[Announcement: a launch, a partner story or a new guideline set goes here] &rarr;</div>
+
+<header style="background:#fff;border-bottom:1px solid #E1E6ED">
+<div style="max-width:1280px;margin:0 auto;padding:16px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px">
+<a aria-label="MedAsk home"><span data-logo="h:full" data-h="36" style="display:flex"></span></a>
+<nav class="mk-lbl" style="display:flex;flex-wrap:wrap;gap:8px 32px;flex:1;justify-content:center;color:#3A4756">
+<a style="color:#3A4756">How it works</a>
+<a style="color:#3A4756">Specialties</a>
+<a style="color:#3A4756">Evidence library</a>
+<a style="color:#3A4756">For partners</a>
+</nav>
+<div style="display:flex;align-items:center;gap:24px">
+<a class="mk-lbl" style="color:#3A4756">Sign in</a>
+<a class="mk-btn" style="background:#004F83;color:#fff">Request access</a>
+</div>
+</div>
+</header>
+
+<div class="mk-sec" style="background:#EDF3F6">
+<div style="max-width:1280px;margin:0 auto;padding:72px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:24px;align-items:flex-start">
+<div class="mk-lbl" style="color:#3A4756">Specialties &middot; Cardiology</div>
+<h1 class="mk-serif" style="font-size:64px;line-height:70px">Clinical answers for <i style="color:#004F83">cardiologists</i>, cited to the guidelines</h1>
+<p style="margin:0;font-size:20px;line-height:30px;color:#3A4756;max-width:520px">Ask in plain language between patients. MedAsk reads your guideline library and the research literature, then answers with every claim tied to its source.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="mk-btn" style="background:#004F83;color:#fff">Request access</a>
+<a class="mk-btn" style="background:#fff;color:#004F83;border:1px solid #B2CADA">See how it works</a>
+</div>
+</div>
+<div style="flex:1 1 380px;min-width:0;border-radius:24px;background:linear-gradient(135deg,#D1ECEA,#B2CADA);padding:48px 40px;display:flex;flex-direction:column;gap:16px">
+<div style="align-self:flex-end;max-width:80%;background:#fff;border-radius:16px 16px 4px 16px;padding:12px 16px;font-size:16px;line-height:24px;box-shadow:0 8px 24px rgba(0,38,63,.10)">Anticoagulation in atrial fibrillation with an eGFR of 25?</div>
+<div class="mk-card" style="font-size:16px;line-height:24px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600"><span data-logo="m:full" data-h="20" style="display:flex"></span>MedAsk</div>
+<p style="margin:0">A direct oral anticoagulant remains the first choice, with the dose reduced for kidney function.<span class="mk-c">1</span> Apixaban has the most supporting data at this level of eGFR.<span class="mk-c">2</span><span class="mk-c">3</span></p>
+<div style="background:#FEF6E6;border-left:3px solid #B45309;border-radius:8px;padding:10px 12px;color:#8A4B00;font-size:14px;line-height:20px"><b>Safety</b> &middot; Recheck kidney function at least every 3 months.</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="mk-chip" style="background:#E8F5F4;color:#006860">ESC 2024</span><span class="mk-chip" style="background:#E8F5F4;color:#006860">KDIGO 2024</span><span class="mk-chip" style="background:#EFF1F7;color:#3A4756">Journal</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="mk-sec" style="max-width:960px;margin:0 auto;padding:96px 32px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px">
+<h2 class="mk-serif" style="font-size:52px;line-height:60px">Evidence that keeps pace with your clinic</h2>
+<a class="mk-btn" style="background:#141D28;color:#fff">Request a demo</a>
+</div>
+
+<div class="mk-sec" style="max-width:1120px;margin:0 auto;padding:40px 32px 96px;display:flex;flex-direction:column;gap:80px">
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:40px 72px">
+<div style="flex:1 1 400px;min-width:0;border-radius:20px;background:linear-gradient(160deg,#E8F5F4,#A6DAD6);padding:40px 32px">
+<div class="mk-card" style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:22px">
+<div class="mk-lbl" style="color:#4D5C6E">Summary</div>
+<p style="margin:0">Start an ACE inhibitor or an ARB, not both, and add an SGLT2 inhibitor early.<span class="mk-c">1</span></p>
+<div class="mk-lbl" style="color:#4D5C6E">Key points</div>
+<p style="margin:0;color:#3A4756">&bull; Target below 130/80 mmHg where tolerated.<span class="mk-c">2</span></p>
+<p style="margin:0;color:#3A4756">&bull; Chlorthalidone if pressure stays high.<span class="mk-c">2</span></p>
+<div style="background:#FEF6E6;border-left:3px solid #B45309;border-radius:8px;padding:8px 12px;color:#8A4B00;font-size:14px;line-height:20px"><b>Safety</b> &middot; Recheck potassium in 1 to 2 weeks.</div>
+</div>
+</div>
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<h3 class="mk-serif" style="font-size:40px;line-height:48px">Answers in the same order, every time</h3>
+<p style="margin:0;color:#3A4756">Summary first, then key points, safety and sources. You learn where to look once, and the answer you need is always in the same place.</p>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap-reverse;align-items:center;gap:40px 72px">
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<h3 class="mk-serif" style="font-size:40px;line-height:48px">Every claim carries its source</h3>
+<p style="margin:0;color:#3A4756">A numbered marker sits on each statement. One click shows the guideline, the page and how it ranks in your library. Nothing reaches you without a citation that checks out.</p>
+</div>
+<div style="flex:1 1 400px;min-width:0;border-radius:20px;background:linear-gradient(200deg,#EDF3F6,#B2CADA);padding:40px 32px">
+<div class="mk-card" style="padding:0;overflow:hidden;font-size:15px;line-height:22px">
+<div style="padding:12px 16px;background:#F7F9FB;border-bottom:1px solid #E1E6ED;font-weight:600">Sources</div>
+<div style="padding:14px 16px;border-bottom:1px solid #E1E6ED;display:flex;gap:12px"><span class="mk-c" style="margin:2px 0 0;min-width:22px;height:22px">1</span><div><div style="font-weight:600">2024 ESC Guidelines for atrial fibrillation</div><div style="color:#4D5C6E;font-size:14px">European Society of Cardiology &middot; pages 88 to 104</div><div style="display:flex;gap:6px;margin-top:6px"><span class="mk-chip" style="background:#E8F5F4;color:#006860">Guideline</span><span class="mk-chip" style="background:#EFF1F7;color:#3A4756">Europe</span><span class="mk-chip" style="background:#EFF1F7;color:#3A4756">Rank 1</span></div></div></div>
+<div style="padding:14px 16px;display:flex;gap:12px"><span class="mk-c" style="margin:2px 0 0;min-width:22px;height:22px">2</span><div><div style="font-weight:600">KDIGO 2024 Clinical Practice Guideline for CKD</div><div style="color:#4D5C6E;font-size:14px">KDIGO &middot; pages 141 to 148</div><div style="display:flex;gap:6px;margin-top:6px"><span class="mk-chip" style="background:#E8F5F4;color:#006860">Guideline</span><span class="mk-chip" style="background:#EFF1F7;color:#3A4756">Global</span></div></div></div>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:40px 72px">
+<div style="flex:1 1 400px;min-width:0;border-radius:20px;background:linear-gradient(140deg,#F7F9FB,#D9E5EC);padding:40px 32px">
+<div class="mk-card" style="display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:22px">
+<div class="mk-lbl" style="color:#4D5C6E">Your library</div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #E1E6ED;border-radius:10px"><span style="font-weight:600">ESC Guidelines, cardiology set</span><span class="mk-chip" style="background:#EDF3F6;color:#00416B">Rank 1</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #E1E6ED;border-radius:10px"><span style="font-weight:600">ACC/AHA Guidelines</span><span class="mk-chip" style="background:#EDF3F6;color:#00416B">Rank 2</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #E1E6ED;border-radius:10px"><span style="font-weight:600">[Your society's guidelines]</span><span class="mk-chip" style="background:#EDF3F6;color:#00416B">Rank 3</span></div>
+</div>
+</div>
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<h3 class="mk-serif" style="font-size:40px;line-height:48px">Your guidelines come first</h3>
+<p style="margin:0;color:#3A4756">MedAsk searches the guidelines and textbooks your organisation has chosen before anything else, in the order you rank them. Recent literature fills the gaps.</p>
+</div>
+</div>
+</div>
+
+<div class="mk-sec" style="background:#fff;padding:88px 32px;text-align:center">
+<div style="max-width:880px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px">
+<div class="mk-lbl" style="color:#4D5C6E">[Hospital or society logo]</div>
+<p class="mk-serif" style="font-size:40px;line-height:50px">&ldquo;[A short quote from a practising cardiologist about how MedAsk fits into a clinic day goes here.]&rdquo;</p>
+<div style="display:flex;align-items:center;gap:12px;text-align:left"><div aria-hidden="true" style="width:56px;height:56px;border-radius:50%;background:#D9E5EC;color:#00416B;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">Photo</div><div><div style="font-size:16px;line-height:24px">[Name], MD</div><div class="mk-lbl" style="color:#4D5C6E">[Role, hospital]</div></div></div>
+</div>
+</div>
+
+<div class="mk-sec" style="background:linear-gradient(135deg,#004F83,#003354);color:#fff">
+<div style="max-width:1280px;margin:0 auto;padding:72px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;text-align:center">
+<div><div class="mk-serif" style="font-size:64px;line-height:72px">[X] sec</div><div style="color:#D9E5EC">to the first line of an answer</div></div>
+<div><div class="mk-serif" style="font-size:64px;line-height:72px">[X]</div><div style="color:#D9E5EC">guidelines in the library</div></div>
+<div><div class="mk-serif" style="font-size:64px;line-height:72px">[X]%</div><div style="color:#D9E5EC">of answers fully cited</div></div>
+<div><div class="mk-serif" style="font-size:64px;line-height:72px">[X]</div><div style="color:#D9E5EC">specialties covered</div></div>
+</div>
+</div>
+
+<div class="mk-sec" style="background:#E8F5F4">
+<div style="max-width:1120px;margin:0 auto;padding:96px 32px;display:flex;flex-direction:column;gap:48px">
+<div style="max-width:720px;display:flex;flex-direction:column;gap:16px">
+<div class="mk-lbl" style="color:#006860">Getting started</div>
+<h2 class="mk-serif" style="font-size:52px;line-height:60px">From access code to first answer in minutes</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
+<div style="background:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px"><div class="mk-serif" style="font-size:40px;line-height:44px;color:#007D73">1</div><div style="font-weight:600;font-size:20px;line-height:30px">Enter your access code</div><p style="margin:0;font-size:16px;line-height:24px;color:#3A4756">Your sponsoring society, hospital or partner gives you a code. No payment details.</p></div>
+<div style="background:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px"><div class="mk-serif" style="font-size:40px;line-height:44px;color:#007D73">2</div><div style="font-weight:600;font-size:20px;line-height:30px">Tell us your specialty</div><p style="margin:0;font-size:16px;line-height:24px;color:#3A4756">A short profile so MedAsk knows who is asking.</p></div>
+<div style="background:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px"><div class="mk-serif" style="font-size:40px;line-height:44px;color:#007D73">3</div><div style="font-weight:600;font-size:20px;line-height:30px">Ask your first question</div><p style="margin:0;font-size:16px;line-height:24px;color:#3A4756">On the web or on your phone. Attach a report or a photo when it helps.</p></div>
+</div>
+</div>
+</div>
+
+<div class="mk-sec" style="padding:96px 32px;text-align:center">
+<div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px">
+<h2 class="mk-serif" style="font-size:52px;line-height:60px">See MedAsk answer a question from <i style="color:#004F83">your</i> clinic</h2>
+<p style="margin:0;color:#3A4756">Bring a real case. We will show you the answer and every source behind it.</p>
+<a class="mk-btn" style="background:#004F83;color:#fff">Request a demo</a>
+</div>
+</div>
+
+<footer style="background:#00192A;color:#CBD3DD">
+<div style="max-width:1280px;margin:0 auto;padding:56px 32px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between;font-size:14px;line-height:22px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:360px"><span data-logo="h:reversed" data-h="36" style="display:flex;align-self:flex-start"></span><div>MedAsk is a reference tool for licensed medical professionals. Answers are AI-generated. Always verify before clinical use.</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:32px 64px">
+<div style="display:flex;flex-direction:column;gap:8px"><div class="mk-lbl" style="color:#fff">Product</div><a style="color:#CBD3DD">How it works</a><a style="color:#CBD3DD">Specialties</a><a style="color:#CBD3DD">Evidence library</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div class="mk-lbl" style="color:#fff">Company</div><a style="color:#CBD3DD">For partners</a><a style="color:#CBD3DD">Terms of Use</a><a style="color:#CBD3DD">Privacy Policy</a></div>
+</div>
+</div>
+</footer>
+
+</div>
+    </div></div>
+  </div>
+  <p class="cap">Pattern: announcement bar, hero with one coloured word, centred statement, alternating feature rows on soft washes, testimonial, a deep-wash stats band, a tinted getting-started section, closing call to action, footer with the disclaimer. Statistics, the quote and partner names are placeholders, and the sample clinical text needs a clinician's review before it is used publicly.</p>
+</section>
+<div class="rule"></div>
+
+<section id="platforms">
+  <p class="eyebrow">In use</p>
+  <h2>Platforms</h2>
+  <p>What is shared and what adapts.</p>
+  <div class="tw"><table>
+    <tr><th></th><th>Web app and site</th><th>iOS</th><th>Android</th></tr>
+    <tr><td>Tokens</td><td colspan="3">One file. Same names and values everywhere: colour, size, spacing, radius.</td></tr>
+    <tr><td>Font</td><td>Inter</td><td>SF Pro</td><td>Roboto</td></tr>
+    <tr><td>Units</td><td>px</td><td>pt</td><td>dp, sp for text</td></tr>
+    <tr><td>Navigation</td><td>Sidebar, drawer on small screens</td><td>Tab bar, navigation stack</td><td>Navigation bar, top app bar</td></tr>
+    <tr><td>Overlays</td><td>Modal, popover</td><td>Sheet</td><td>Bottom sheet</td></tr>
+    <tr><td>Touch target</td><td>32px for pointer</td><td>44pt</td><td>48dp</td></tr>
+    <tr><td>Text size</td><td>Browser zoom</td><td>Dynamic Type</td><td>Font scaling to 200%</td></tr>
+    <tr><td>Logo files</td><td>SVG</td><td>PDF or SVG asset</td><td>Vector drawable, adaptive icon layers</td></tr>
+  </table></div>
+</section>
+<div class="rule"></div>
+
+<section id="decisions">
+  <p class="eyebrow">Next</p>
+  <h2>Decisions</h2>
+  <p>Seven choices change the character of the brand and the product. All were agreed on 29 Nov 2026 and still need the client's sign-off.</p>
+  <div class="grid g2">
+    <div class="card"><span class="tag good">Agreed</span><h4 style="margin-top:8px">Withdraw the two-colour negative logos</h4><p>They fail contrast.</p></div>
+    <div class="card"><span class="tag good">Agreed</span><h4 style="margin-top:8px">Retire Poppins from product screens</h4><p>Inter on web, system fonts on iOS and Android. Poppins stays in the wordmark.</p></div>
+    <div class="card"><span class="tag good">Agreed</span><h4 style="margin-top:8px">A display serif for marketing</h4><p>Newsreader for marketing headlines only. Marketing may look different from the app.</p></div>
+    <div class="card"><span class="tag good">Agreed</span><h4 style="margin-top:8px">Light sidebar, less brand colour in the app</h4><p>Neutral surfaces, one blue action, teal on evidence only.</p></div>
+    <div class="card"><span class="tag good">Agreed</span><h4 style="margin-top:8px">Answers in three coloured blocks</h4><p>Key points in teal, For this patient in blue, Safety and caveats in amber. The text inside stays neutral.</p></div>
+    <div class="card"><span class="tag good">Agreed</span><h4 style="margin-top:8px">Numbered citation chips</h4><p>Each claim carries a numbered chip that opens its source, listed with Guideline, Textbook or Journal badges.</p></div>
+    <div class="card"><span class="tag good">Agreed</span><h4 style="margin-top:8px">One question on an empty chat</h4><p>A new chat shows a single question box and one example. No grid of sample cards.</p></div>
+  </div>
+  <p class="cap" style="margin-top:16px">Still to be drawn from the original artwork: the stacked lockup, the reversed and dark-mode versions, the small mark and the MedSyn wordmark. Mid-scale colour steps are contrast-checked starting values for a designer to tune.</p>
+</section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const LOGO={"paths": [["s1", "M 480.62 445.61 C 480.42 445.26 479.91 445.26 479.71 445.61 L 475.33 453.24 C 475.24 453.40 475.24 453.60 475.33 453.76 L 505.42 506.14 C 505.57 506.40 505.89 506.48 506.14 506.34 L 512.71 502.51 C 512.96 502.37 513.05 502.05 512.90 501.80 Z M 480.62 445.61"], ["s2", "M 566.28 440.28 C 566.48 440.63 566.99 440.63 567.19 440.28 L 571.56 432.67 C 571.66 432.50 571.66 432.30 571.56 432.14 L 541.47 379.76 C 541.32 379.51 541.00 379.42 540.75 379.57 L 534.19 383.36 C 533.94 383.50 533.85 383.82 533.99 384.07 Z M 566.28 440.28"], ["s1", "M 459.31 427.03 L 467.14 440.45 C 467.34 440.80 467.85 440.80 468.05 440.45 L 472.43 432.82 C 472.53 432.66 472.53 432.46 472.43 432.30 L 466.78 422.68 L 466.78 422.68 C 462.66 415.5 463.86 408.69 467.63 403.87 C 469.14 401.93 471.05 400.28 473.20 399.04 L 473.22 399.04 C 475.37 397.80 477.74 396.95 480.17 396.60 C 486.22 395.74 492.68 398.08 496.80 405.26 L 516.85 440.17 C 517.06 440.52 517.56 440.52 517.76 440.17 L 522.14 432.55 C 522.23 432.39 522.23 432.19 522.14 432.03 L 504.28 400.94 C 498.09 390.17 488.23 386.67 478.96 388.00 C 475.43 388.51 471.99 389.73 468.89 391.53 L 468.90 391.54 C 465.80 393.33 463.03 395.71 460.83 398.53 C 455.05 405.94 453.13 416.26 459.31 427.01 Z M 459.31 427.03"], ["s2", "M 587.39 459 L 587.39 458.98 L 579.84 445.84 C 579.64 445.49 579.13 445.49 578.93 445.84 L 574.55 453.47 C 574.45 453.63 574.45 453.83 574.55 453.99 L 579.91 463.33 L 579.92 463.32 C 584.04 470.51 582.83 477.31 579.07 482.14 C 577.55 484.08 575.64 485.72 573.5 486.96 L 573.48 486.96 C 571.33 488.21 568.96 489.06 566.52 489.41 C 560.48 490.27 554.02 487.92 549.90 480.75 L 529.84 445.84 C 529.64 445.49 529.14 445.49 528.93 445.84 L 524.56 453.45 C 524.47 453.61 524.47 453.81 524.56 453.98 L 542.42 485.07 C 548.61 495.83 558.46 499.33 567.74 498.00 C 571.27 497.50 574.71 496.27 577.81 494.48 L 577.80 494.47 C 580.90 492.67 583.67 490.29 585.87 487.48 C 591.65 480.07 593.56 469.75 587.39 459"], ["s1", "M 526.92 445.18 L 546.30 410.18 C 546.39 410.02 546.39 409.82 546.30 409.66 L 541.99 402.16 C 541.79 401.80 541.28 401.80 541.08 402.16 L 521.70 437.16 C 521.61 437.32 521.61 437.51 521.70 437.68 L 526.01 445.18 C 526.21 445.53 526.72 445.53 526.92 445.18"], ["s1", "M 555.00 399.36 C 555.15 399.62 555.48 399.69 555.73 399.53 C 559.01 397.42 562.72 396.80 566.29 397.31 C 568.69 397.65 571.04 398.49 573.16 399.72 C 575.30 400.96 577.19 402.58 578.67 404.48 C 582.40 409.25 583.59 415.97 579.51 423.07 L 549.54 475.24 C 549.44 475.40 549.44 475.60 549.54 475.76 L 550.64 477.69 L 550.65 477.68 L 551.73 479.55 C 552.44 480.80 553.27 481.92 554.19 482.90 C 554.43 483.16 554.85 483.10 555.03 482.79 L 586.89 427.33 C 592.99 416.72 591.10 406.53 585.39 399.21 C 583.21 396.42 580.47 394.07 577.43 392.30 C 574.37 390.53 570.98 389.32 567.5 388.82 C 562.66 388.13 557.92 389.36 553.13 391.07 C 550.13 392.14 551.04 392.35 552.39 394.82 Z M 555.00 399.36"], ["s2", "M 519.81 440.28 L 500.50 475.28 C 500.41 475.44 500.41 475.64 500.50 475.80 L 504.82 483.30 C 505.01 483.65 505.52 483.65 505.72 483.30 L 525.03 448.30 C 525.12 448.14 525.12 447.94 525.03 447.78 L 520.72 440.28 C 520.52 439.93 520.01 439.93 519.81 440.28"], ["s1", "M 542.01 489.30 C 541.76 488.94 541.37 488.95 541.15 489.33 L 533.84 502.05 C 533.70 502.30 533.78 502.62 534.03 502.76 L 539.45 505.91 C 540.82 506.65 540.61 507.11 542.25 504.57 C 542.25 504.57 546.41 497.30 547.42 495.55 C 547.55 495.33 547.49 495.05 547.30 494.89 C 545.34 493.32 543.57 491.44 542.01 489.30"], ["s2", "M 504.33 397.32 C 504.60 397.67 504.98 397.66 505.20 397.28 L 512.51 384.56 C 512.65 384.32 512.57 383.99 512.32 383.85 L 506.90 380.69 C 505.54 379.96 505.74 379.5 504.11 382.04 C 504.11 382.04 499.94 389.31 498.92 391.07 C 498.80 391.28 498.86 391.57 499.05 391.72 C 501.01 393.29 502.78 395.16 504.33 397.32"], ["s2", "M 491.86 486.86 C 491.71 486.60 491.39 486.53 491.14 486.69 C 487.85 488.79 484.14 489.41 480.57 488.91 C 478.17 488.56 475.83 487.73 473.71 486.5 L 473.69 486.5 C 471.57 485.27 469.68 483.65 468.19 481.73 C 464.47 476.96 463.28 470.25 467.35 463.15 L 467.35 463.16 L 497.33 410.98 C 497.41 410.83 497.41 410.60 497.33 410.46 L 495.14 406.64 L 493.01 402.94 C 492.76 402.51 492.35 402.51 492.10 402.94 L 459.98 458.86 L 459.98 458.88 C 453.87 469.5 455.76 479.68 461.48 487.00 C 463.64 489.78 466.38 492.13 469.44 493.91 L 469.43 493.91 C 472.5 495.69 475.89 496.90 479.37 497.39 C 484.42 498.12 489.44 496.99 494.33 494.82 C 496.22 493.98 496.00 494.26 494.78 491.93 Z M 491.86 486.86"], ["med", "M 666.62 417.24 L 666.62 472.00 L 661.03 472.00 L 661.03 428.27 L 641.38 472.00 L 637.31 472.00 L 617.67 428.43 L 617.67 472.00 L 612.08 472.00 L 612.08 417.24 L 617.98 417.24 L 639.31 464.70 L 660.63 417.24 Z M 666.62 417.24"], ["med", "M 709.54 439.70 C 708.18 437.43 706.33 435.71 703.99 434.54 C 701.65 433.38 699.09 432.80 696.32 432.80 C 692.17 432.80 688.63 434.12 685.70 436.76 C 682.77 439.41 681.15 443.14 680.83 447.96 L 711.5 447.96 C 711.55 444.73 710.90 441.98 709.54 439.70 M 717.01 452.48 L 680.83 452.48 C 680.99 455.76 681.79 458.57 683.23 460.89 C 684.66 463.22 686.55 464.98 688.90 466.17 C 691.24 467.36 693.79 467.96 696.56 467.96 C 700.18 467.96 703.23 467.08 705.71 465.34 C 708.18 463.59 709.82 461.24 710.62 458.27 L 716.53 458.27 C 715.46 462.51 713.19 465.96 709.70 468.63 C 706.21 471.30 701.83 472.64 696.56 472.64 C 692.46 472.64 688.79 471.73 685.54 469.90 C 682.30 468.07 679.75 465.48 677.92 462.12 C 676.08 458.76 675.16 454.83 675.16 450.33 C 675.16 445.84 676.07 441.90 677.87 438.51 C 679.69 435.12 682.21 432.53 685.46 430.73 C 688.71 428.94 692.41 428.03 696.56 428.03 C 700.71 428.03 704.35 428.94 707.46 430.73 C 710.58 432.53 712.97 434.95 714.65 438 C 716.33 441.04 717.16 444.41 717.16 448.11 C 717.16 450.02 717.11 451.48 717.01 452.48"], ["med", "M 759.17 441.13 C 757.73 438.48 755.78 436.45 753.30 435.02 C 750.82 433.59 748.10 432.87 745.12 432.87 C 742.03 432.87 739.26 433.57 736.81 434.94 C 734.36 436.32 732.43 438.31 731.02 440.93 C 729.61 443.55 728.91 446.66 728.91 450.26 C 728.91 453.80 729.61 456.91 731.02 459.58 C 732.43 462.26 734.36 464.30 736.81 465.69 C 739.26 467.10 742.03 467.80 745.12 467.80 C 748.10 467.80 750.82 467.08 753.30 465.66 C 755.78 464.23 757.73 462.19 759.17 459.55 C 760.61 456.90 761.33 453.83 761.33 450.34 C 761.33 446.85 760.61 443.78 759.17 441.13 M 725.95 438.55 C 727.76 435.19 730.25 432.60 733.42 430.77 C 736.58 428.95 740.16 428.03 744.16 428.03 C 747.99 428.03 751.45 428.96 754.54 430.81 C 757.62 432.67 759.89 435.07 761.33 438.03 L 761.33 413.27 L 766.92 413.27 L 766.92 472.00 L 761.33 472.00 L 761.33 462.32 C 760 465.34 757.81 467.81 754.78 469.74 C 751.74 471.67 748.17 472.64 744.08 472.64 C 740.08 472.64 736.50 471.71 733.34 469.86 C 730.17 468.01 727.69 465.39 725.91 462.00 C 724.12 458.62 723.23 454.70 723.23 450.26 C 723.23 445.81 724.14 441.91 725.95 438.55"], ["ask", "M 808.60 453.35 L 799.58 427.72 L 790.47 453.35 Z M 811.16 460.73 L 787.92 460.73 L 783.92 472.00 L 774.42 472.00 L 794.30 416.76 L 804.85 416.76 L 824.73 472.00 L 815.15 472.00 Z M 811.16 460.73"], ["ask", "M 838.42 470.85 C 835.68 469.61 833.51 467.92 831.92 465.77 C 830.32 463.63 829.47 461.24 829.36 458.59 L 838.78 458.59 C 838.94 460.44 839.83 461.99 841.46 463.23 C 843.08 464.48 845.12 465.10 847.57 465.10 C 850.12 465.10 852.11 464.61 853.52 463.63 C 854.93 462.65 855.64 461.40 855.64 459.86 C 855.64 458.22 854.85 457.00 853.28 456.21 C 851.71 455.42 849.22 454.54 845.81 453.59 C 842.51 452.69 839.82 451.82 837.75 450.97 C 835.67 450.13 833.87 448.83 832.35 447.08 C 830.84 445.33 830.08 443.03 830.08 440.18 C 830.08 437.85 830.77 435.72 832.16 433.79 C 833.54 431.86 835.52 430.33 838.10 429.23 C 840.69 428.11 843.66 427.56 847.01 427.56 C 852.01 427.56 856.05 428.82 859.11 431.33 C 862.17 433.84 863.81 437.27 864.02 441.60 L 854.92 441.60 C 854.76 439.65 853.96 438.09 852.52 436.92 C 851.08 435.76 849.14 435.18 846.69 435.18 C 844.30 435.18 842.46 435.63 841.18 436.53 C 839.90 437.43 839.26 438.62 839.26 440.10 C 839.26 441.26 839.69 442.24 840.54 443.03 C 841.39 443.83 842.43 444.45 843.66 444.90 C 844.88 445.35 846.69 445.92 849.08 446.61 C 852.28 447.46 854.90 448.31 856.95 449.19 C 859.00 450.06 860.77 451.34 862.26 453.04 C 863.75 454.73 864.53 456.98 864.58 459.78 C 864.58 462.27 863.89 464.49 862.50 466.45 C 861.12 468.41 859.16 469.94 856.63 471.05 C 854.10 472.16 851.14 472.72 847.73 472.72 C 844.27 472.72 841.17 472.10 838.42 470.85"], ["ask", "M 890.21 450.18 L 910.5 472.00 L 898.20 472.00 L 881.91 453.19 L 881.91 472.00 L 872.80 472.00 L 872.80 413.27 L 881.91 413.27 L 881.91 447.40 L 897.88 428.27 L 910.5 428.27 Z M 890.21 450.18"]], "mark": [453.1, 379.4, 593.6, 507.1], "word": [612.1, 413.3, 910.5, 472.7]};
+const C={
+ Blue:{25:'#F7FAFB',50:'#EDF3F6',100:'#D9E5EC',200:'#B2CADA',300:'#80A7C1',400:'#4C84A8',500:'#1F6492',600:'#004F83',700:'#00416B',800:'#003354',900:'#00263F',950:'#00192A'},
+ Teal:{25:'#F5FBFA',50:'#E8F5F4',100:'#D1ECEA',200:'#A6DAD6',300:'#73C5BE',400:'#38ACA3',500:'#009589',600:'#007D73',700:'#006860',800:'#00524B',900:'#003F3A',950:'#002A26'},
+ Neutral:{25:'#FCFCFD',50:'#F7F9FB',100:'#EFF1F7',200:'#E1E6ED',300:'#CBD3DD',400:'#98A4B3',500:'#637589',600:'#4D5C6E',700:'#3A4756',800:'#232E3B',900:'#141D28',950:'#0B1622'}};
+const ANCHOR={'Blue 600':'Current Blue','Teal 500':'Current Green','Neutral 500':'Current Slate Grey','Neutral 100':'Current Cool Grey'};
+const W='#FFFFFF',B6=C.Blue[600],T5=C.Teal[500];
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function cr(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+const f2=n=>n.toFixed(2)+':1';
+
+/* logo */
+const V={full:[B6,T5,B6,T5],reversed:[W,C.Teal[300],W,C.Teal[300]],white:[W,W,W,W],dark:[W,C.Teal[300],W,C.Teal[300]],
+ monoBlue:[B6,B6,B6,B6],monoN:[C.Neutral[700],C.Neutral[700],C.Neutral[700],C.Neutral[700]],negGreen:[B6,W,B6,W],negBlue:[W,T5,W,W]};
+const ROLE={s1:0,s2:1,med:2,ask:3};
+function logo(kind,variant,h){
+  const f=V[variant],m=LOGO.mark,w=LOGO.word;
+  const P=(roles,tr)=>'<g'+(tr?' transform="'+tr+'"':'')+'>'+LOGO.paths.filter(p=>roles.includes(p[0])).map(p=>'<path fill="'+f[ROLE[p[0]]]+'" d="'+p[1]+'"/>').join('')+'</g>';
+  let vb,body;
+  if(kind==='m'){vb=[m[0],m[1],m[2]-m[0],m[3]-m[1]];body=P(['s1','s2'])}
+  else if(kind==='s'){const dx=(w[0]+w[2])/2-(m[0]+m[2])/2,dy=(w[1]-24)-m[3];vb=[w[0],m[1]+dy,w[2]-w[0],w[3]-(m[1]+dy)];body=P(['s1','s2'],'translate('+dx+' '+dy+')')+P(['med','ask'])}
+  else{vb=[m[0],m[1],w[2]-m[0],m[3]-m[1]];body=P(['s1','s2','med','ask'])}
+  const ar=vb[2]/vb[3];const hh=h||(kind==='h'?52:72);
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb.join(' ')+'" width="'+Math.round(hh*ar)+'" height="'+hh+'" role="img" aria-label="MedAsk logo">'+body+'</svg>';
+}
+document.querySelectorAll('[data-logo]').forEach(el=>{const [k,v]=el.dataset.logo.split(':');el.innerHTML=logo(k,v,el.dataset.h?+el.dataset.h:(el.classList.contains('appicon')?null:undefined))});
+document.querySelectorAll('.appicon svg').forEach(s=>{s.removeAttribute('width');s.removeAttribute('height')});
+document.getElementById('navLogo').innerHTML=logo('h','full',30);
+
+/* logo playground */
+const BGS=[
+ {n:'White',bg:W,v:'full',name:'Full colour'},
+ {n:'Neutral 100',bg:C.Neutral[100],v:'full',name:'Full colour'},
+ {n:'Teal 50',bg:C.Teal[50],v:'full',name:'Full colour'},
+ {n:'Blue 600',bg:B6,v:'reversed',name:'Reversed'},
+ {n:'Blue 900',bg:C.Blue[900],v:'reversed',name:'Reversed'},
+ {n:'Teal 600',bg:C.Teal[600],v:'white',name:'All white'},
+ {n:'Dark UI',bg:C.Neutral[950],v:'dark',name:'Dark mode'},
+ {n:'Gradient',bg:'linear-gradient(135deg,#009589,#004F83)',v:'white',name:'All white',note:'Marketing heroes and the app icon only. Place the logo over the darker half.'},
+ {n:'Photo',bg:'radial-gradient(circle at 20% 30%,#F4E38A 0,transparent 35%),radial-gradient(circle at 75% 60%,#9CC7E8 0,transparent 45%),linear-gradient(120deg,#CFE3C2,#E9EEF2)',v:'full',plate:true,name:'Full colour on a white plate',note:'Contrast cannot be guaranteed on a busy image, so the logo sits on a solid plate.'},
+ {n:'Teal 500',bg:T5,v:'white',name:'Not allowed',bad:true,note:'White reaches only 3.71:1 on the current green. Too thin a margin for the fine strands. Use Teal 600.'}];
+const chips=document.getElementById('bgchips'),stage=document.getElementById('stage'),ro=document.getElementById('readout');
+function pick(i){
+  const b=BGS[i];[...chips.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));
+  stage.style.background=b.bg;
+  stage.innerHTML=b.plate?'<div class="plate">'+logo('h',b.v,56)+'</div>':logo('h',b.v,64);
+  const cols=[...new Set(V[b.v])];
+  let html='<span><b>'+b.name+'</b></span><span>'+cols.map(c=>'<i class="dot" style="background:'+c+'"></i>'+c).join(' &nbsp; ')+'</span>';
+  if(b.bg[0]==='#'||b.plate){const base=b.plate?W:b.bg;const min=Math.min(...cols.map(c=>cr(c,base)));
+    html+='<span class="tag '+(b.bad||min<3?'bad':'good')+'">Lowest contrast '+f2(min)+(b.bad?' · too close to the limit':min<3?' · fails':' · passes 3:1')+'</span>'}
+  if(b.note)html+='<span style="flex-basis:100%">'+b.note+'</span>';
+  ro.innerHTML=html;
+}
+BGS.forEach((b,i)=>{const c=document.createElement('button');c.className='chip';c.innerHTML='<i style="background:'+b.bg+'"></i>'+b.n;c.onclick=()=>pick(i);chips.appendChild(c)});
+pick(3);
+
+/* sizes */
+document.getElementById('sizes').innerHTML=[16,20,24,32,48].map(s=>'<figure>'+logo('m','full',s)+s+'px'+(s===16?'<br><span class="tag bad">Too small</span>':s===20?'<br><span class="tag good">Minimum</span>':'')+'</figure>').join('')+'<figure>'+logo('h','full',24)+'24px high<br><span class="tag good">Minimum lockup</span></figure>';
+
+/* scales */
+const sc=document.getElementById('scales'),detail=document.getElementById('detail');
+function showSwatch(name,hex,btn){
+  document.querySelectorAll('.sw').forEach(s=>s.setAttribute('aria-pressed','false'));if(btn)btn.setAttribute('aria-pressed','true');
+  const w=cr(hex,W),d=cr(hex,C.Neutral[950]);
+  const use=w>=4.5?'Text and icons on white':w>=3?'Icons, borders and large shapes on white. Not body text':d>=7?'Accents and text on dark surfaces. Tints and borders in light mode':d>=4.5?'Icons and shapes on dark surfaces. Not for reading text':'Fills, tints and borders only';
+  detail.innerHTML='<div class="big" style="background:'+hex+'"></div><div><h4>'+name+(ANCHOR[name]?' <span class="tag info">'+ANCHOR[name]+'</span>':'')+'</h4><div style="font-size:14px;line-height:20px;color:var(--ink2)">'+use+'</div><div class="row"><button class="copy" data-copy="'+hex+'">'+hex+' · Copy</button><span class="tag '+(w>=4.5?'good':w>=3?'neutral':'bad')+'">On white '+f2(w)+'</span><span class="tag '+(d>=4.5?'good':d>=3?'neutral':'bad')+'">On dark '+f2(d)+'</span></div></div>';
+}
+Object.entries(C).forEach(([fam,steps])=>{
+  const row=document.createElement('div');row.className='scale';row.innerHTML='<div class="name">'+fam+'</div>';
+  Object.entries(steps).forEach(([k,hex])=>{const b=document.createElement('button');const name=fam+' '+k;b.className='sw'+(ANCHOR[name]?' anchor':'');b.style.background=hex;b.style.color=cr(hex,W)>=4.5?'#fff':C.Neutral[900];if(lum(hex)>.85)b.style.boxShadow='inset 0 0 0 1px '+C.Neutral[200];
+    b.innerHTML='<span>'+k+'</span><span class="hx">'+hex.slice(1)+'</span>';b.setAttribute('aria-label',name+' '+hex);b.setAttribute('aria-pressed','false');b.onclick=()=>showSwatch(name,hex,b);row.appendChild(b);
+    if(name==='Teal 500')setTimeout(()=>showSwatch(name,hex,b),0)});
+  sc.appendChild(row)});
+const toast=document.getElementById('toast');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-copy]');if(!t)return;const v=t.dataset.copy;
+  const done=ok=>{toast.textContent=ok?'Copied '+v:v;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1400)};
+  try{navigator.clipboard.writeText(v).then(()=>done(true),()=>done(false))}catch(_){done(false)}});
+
+/* pairings */
+const hx=n=>{if(n==='White')return W;const i=n.lastIndexOf(' ');return C[n.slice(0,i)][n.slice(i+1)]};
+function pairs(id,list,bad){document.getElementById(id).innerHTML=list.map(([f,b,use,why,kind,tag])=>{const F=hx(f),B=hx(b),r=cr(F,B);
+  const dark=lum(B)<.2, body=dark?C.Neutral[50]:C.Neutral[900], ring=lum(B)>.85?';box-shadow:inset 0 0 0 1px '+C.Neutral[200]:'';
+  let pv;
+  if(kind==='accent')pv='<div class="pv" style="background:'+B+';color:'+body+ring+'"><b>'+use+'</b><span>Source: <span style="color:'+F+';font-weight:600">KDIGO 2024, pages 141 to 148</span></span></div>';
+  else if(kind==='link')pv='<div class="pv" style="background:'+B+';color:'+body+ring+'"><b>'+use+'</b><span>Recheck at 1 to 2 weeks. <span style="color:'+F+';font-weight:600;text-decoration:underline">View sources</span></span></div>';
+  else if(kind==='chip'||kind==='chipd'){const dark=kind==='chipd';const S=dark?C.Neutral[950]:W;pv='<div class="pv" style="background:'+S+';color:'+(dark?C.Neutral[50]:C.Neutral[900])+(dark?'':';box-shadow:inset 0 0 0 1px '+C.Neutral[200])+'"><b>'+use+'</b><span style="display:flex;gap:6px;margin-top:4px"><span style="background:'+B+';color:'+F+';font-weight:600;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px">'+(f[0]==='B'?'Textbook':'Guideline')+'</span><span style="background:'+B+';color:'+F+';font-weight:600;font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px">'+(f[0]==='B'?'Selected':'KDIGO 2024')+'</span></span></div>'}
+  else pv='<div class="pv'+(bad?' rej':'')+'" style="background:'+B+';color:'+F+ring+'"><b>'+use+'</b><span>Recheck potassium at 1 to 2 weeks</span></div>';
+  return '<div class="pair">'+pv+'<div class="pm"><div><strong>'+f+'</strong> on <strong>'+b+'</strong></div><div class="pw">'+why+'</div><span class="tag '+(bad?(tag||'bad'):'good')+'">'+f2(r)+(tag==='neutral'?' · passes, reads weak':'')+'</span></div></div>'}).join('')}
+pairs('pairL',[['Neutral 900','White','Body text','All reading text'],['Neutral 700','White','Secondary text','Supporting text, inactive navigation'],['Neutral 600','White','Tertiary text','Captions, metadata, helper text'],['Blue 600','White','Links','Links and text buttons','link'],['White','Blue 600','Primary button','The one main action per view'],['Teal 700','White','Teal text','Source names and short evidence labels','accent'],['Teal 700','Teal 50','Evidence badge','Guideline and source chips','chip'],['Blue 700','Blue 50','Selected, info','Selected rows, info notices, textbook badge','chip'],['White','Teal 600','Teal fill','Solid teal areas with a short label']]);
+pairs('pairD',[['Neutral 50','Neutral 950','Body text','All reading text'],['Neutral 300','Neutral 950','Secondary text','Supporting text'],['Neutral 400','Neutral 950','Tertiary text','Captions, metadata, helper text'],['Blue 200','Neutral 950','Links','Links and text buttons','link'],['Neutral 950','Blue 300','Primary button','The one main action per view'],['Teal 200','Neutral 950','Teal text','Source names and short evidence labels','accent'],['Teal 950','Teal 200','Evidence badge','Light chip, dark label. Guideline and source chips','chipd'],['Blue 950','Blue 200','Selected, info','Light chip, dark label. Textbook badge, selected state','chipd'],['Neutral 50','Neutral 900','Card text','Text on raised surfaces']]);
+pairs('pairX',[['Blue 600','Teal 500','Blue on green','Current "Negative in Green" logo'],['Teal 500','Blue 600','Green on blue','Current "Negative in Blue" logo'],['Teal 500','White','Green text','Fine for icons and shapes, fails as text. Use Teal 700'],['White','Teal 500','White on green','Too weak for button labels. Use Teal 600'],['Blue 600','Neutral 950','Blue on dark','Brand blue vanishes on dark. Use Blue 200'],['Teal 400','Neutral 950','Teal sentences on dark','Mid teal on near-black is tiring to read. Keep text neutral and use Teal 200 for accents',null,'neutral'],['Teal 600','White','Teal paragraphs','Reading text is never brand-coloured, in either mode. Use Neutral 900',null,'neutral'],['Neutral 400','White','Pale grey text','Too light for placeholders. Use Neutral 500']],true);
+
+/* semantic */
+const sem='<div class="lbl">MODE</div><div class="callout o"><div><b>Success</b>Summary saved to the patient record.</div></div><div class="callout w"><div><b>Warning</b>You have used 78% of today\'s budget.</div></div><div class="callout e"><div><b>Error</b>This file is 412 pages. The limit is 50.</div></div><div class="callout n" style="border-color:var(--link);color:var(--tx)"><div><b style="color:var(--link)">Info</b>New guidelines were added to your library.</div></div>';
+document.getElementById('semL').innerHTML=sem.replace('MODE','Light mode');document.getElementById('semD').innerHTML=sem.replace('MODE','Dark mode');
+
+/* type scale */
+const TS=[['Display lg','48 / 60','Marketing hero',1],['Display md','36 / 44','Section titles',1],['Display sm','30 / 38','Page titles',0],['Display xs','24 / 32','Screen and modal titles',0],['Text xl','20 / 30','Section headings',0],['Text lg','18 / 28','Lead text, answer summary',0],['Text md','16 / 24','Body, answers on mobile, inputs',0],['Text sm','14 / 20','Secondary text, tables, buttons',0],['Text xs','12 / 18','Captions, badges, source details',0]];
+document.getElementById('tscale').innerHTML=TS.map(t=>{const [s,l]=t[1].split(' / ');const big=+s>=24;return '<div><span>'+t[0]+'</span><span>'+t[1]+'</span><em style="font-size:'+s+'px;line-height:'+l+'px;font-weight:'+(big?600:400)+(big?';letter-spacing:-.01em':'')+'">'+t[2]+'</em></div>'}).join('');
+
+/* spacing demo */
+function modal(g){const gp=(h)=>'<div class="gapm" style="height:'+h+'px"><span>'+h+'</span></div>';
+  return '<div class="modal" style="padding:0 '+g.px+'px">'+gp(g.a)+'<div style="display:flex;justify-content:center">'+logo('m','full',44)+'</div>'+gp(g.b)+'<div class="t">Invite your team</div>'+gp(g.c)+'<div class="d">Colleagues can ask questions against the same guideline library.</div>'+gp(g.d)+'<div class="inp" style="min-width:0;text-align:left;font-size:14px;line-height:20px;border-color:var(--n-300)">join.medask.example/team</div>'+gp(g.e)+'<div class="f" style="gap:'+g.g+'px"><span class="btn s theme" style="border-color:var(--n-300)">Cancel</span><span class="btn p theme" style="background:var(--blue-600);color:#fff">Continue</span></div>'+gp(g.f)+'</div>'}
+document.getElementById('modalA').innerHTML=modal({px:21,a:23,b:25,c:5,d:21,e:35,f:23,g:13});
+document.getElementById('modalB').innerHTML=modal({px:24,a:24,b:16,c:4,d:20,e:32,f:24,g:12});
+const SPN={4:'xs',8:'md',12:'lg',16:'xl',20:'2xl',24:'3xl',32:'4xl',40:'5xl',48:'6xl',64:'7xl'};
+document.getElementById('bars').innerHTML=[4,8,12,16,20,24,32,40,48,64].map(n=>'<figure><i style="width:'+n+'px;height:'+n+'px"></i><b>'+SPN[n]+'</b><br>'+n+'</figure>').join('');
+
+/* phones */
+const IC={menu:'<path d="M4 6h16M4 12h16M4 18h10"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',ask:'<path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5A8.4 8.4 0 1 1 21 11.5z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',gear:'<path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M20 18h0"/><circle cx="16" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="18" r="2.2"/>',plus:'<path d="M12 5v14M5 12h14"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',chev:'<path d="M6 9l6 6 6-6"/>',warn:'<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',scale:'<path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0zM8 21h8"/>',pill:'<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/>',doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'};
+const ic=(n,z)=>'<svg width="'+(z||20)+'" height="'+(z||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>';
+IC.clip='<path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>';IC.up2='<path d="M7 10v11M7 10l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7M3 10h4v11H3z"/>';IC.flag='<path d="M4 21V4h12l-1.5 4L16 12H4"/>';IC.check='<path d="M5 12l5 5 9-10"/>';IC.arrow='<path d="M5 12h14M13 6l6 6-6 6"/>';IC.share='<path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>';
+const QA={q:'What are the first-line antihypertensives in a 65-year-old with diabetes and CKD?',
+ sum:[['First-line therapy is an ACE inhibitor or an angiotensin receptor blocker, and the choice between them matters less than starting one.',[1,2]],[' Both reduce proteinuria and slow the decline in kidney function independently of how far they lower blood pressure. They are never combined.',[1]],[' Add an SGLT2 inhibitor early rather than holding it back until other agents fail, because the renal and cardiovascular benefit in this population is among the clearest in the evidence.',[3,4]],[' Target below 130/80 mmHg where it is tolerated. Most patients need two or three agents to reach target, so plan for that rather than pushing a single drug to its ceiling.',[1]]],
+ kp:[['An ACE inhibitor or an ARB is first line. Both reduce proteinuria and slow CKD progression independently of blood pressure lowering.',[1,2]],['Never combine an ACE inhibitor with an ARB. Dual RAAS blockade raises hyperkalaemia and acute kidney injury risk without added benefit.',[1]],['Add an SGLT2 inhibitor early. EMPA-KIDNEY and DAPA-CKD show reduced CKD progression and cardiovascular mortality in exactly this population.',[3,4]],['If blood pressure remains uncontrolled, add a thiazide, with chlorthalidone preferred over hydrochlorothiazide. Switch to a loop diuretic below an eGFR of 30.',[2]],['Amlodipine is a strong third-line addition and needs no renal dose adjustment.',[2]]],
+ tbl:[['1','ACE inhibitor or ARB','Start one, never both'],['2','SGLT2 inhibitor','Add early, not after other agents fail'],['3','Thiazide','Chlorthalidone preferred. Loop diuretic if eGFR is below 30'],['4','Amlodipine','No renal dose adjustment']],
+ fp:[['At 65 with type 2 diabetes and CKD, this patient sits in the population where SGLT2 inhibitors showed the clearest benefit, so adding one early matters more here than in uncomplicated hypertension.',[3]],['Most patients with CKD need two or three agents to reach target. Starting one and adding rationally beats maximising a single drug.',[1]]],
+ sf:[['Check creatinine, eGFR and potassium before starting, then recheck at one to two weeks.',[1]],['A creatinine rise of up to 30 percent after starting RAAS blockade is expected and acceptable. Stopping at this point is the commonest avoidable error.',[1,2]],['Watch for hyperkalaemia below an eGFR of 45, or on concurrent spironolactone or NSAIDs.',[]],['Hold RAAS blockade during acute illness, volume depletion, or before iodinated contrast. Avoid in pregnancy.',[2]]],
+ src:[[1,'g','Guideline','KDIGO 2024 Clinical Practice Guideline for CKD','KDIGO · pages 141 to 148','Global','Rank 1'],[2,'g','Guideline','ADA Standards of Care in Diabetes 2024','American Diabetes Association · pages S168 to S172','US','Rank 2'],[3,'j','Journal','Empagliflozin in Patients with Chronic Kidney Disease','The EMPA-KIDNEY Collaborative Group · NEJM 2023'],[4,'j','Journal','Dapagliflozin in Patients with Chronic Kidney Disease','Heerspink HJL et al. · NEJM 2020']],
+ fu:['What if the patient is already on a maximum-dose ARB?','How do I monitor potassium after adding spironolactone?','Is chlorthalidone preferred over hydrochlorothiazide here?']};
+const cts=a=>a.map(n=>'<button type="button" class="ct" data-n="'+n+'" aria-label="Source '+n+'">'+n+'</button>').join('');
+const lis=a=>'<ul>'+a.map(x=>'<li>'+x[0]+cts(x[1])+'</li>').join('')+'</ul>';
+IC.bulb='<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>';IC.user='<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>';
+const BI={k:'bulb',p:'user',s:'warn'};
+const blk=(t,title,items)=>'<section class="blk '+t+'" aria-label="'+title+'"><h5>'+ic(BI[t],16)+title+'</h5>'+lis(items)+'</section>';
+function answer(){
+  return '<div class="ans"><div class="ans-trace">'+ic('check',14)+'Thought for 6 seconds'+ic('chev',12)+'</div>'
+  +'<p class="ans-sum">'+QA.sum.map(x=>x[0]+cts(x[1])).join('')+'</p>'
+  +blk('k','Key points',QA.kp)
+  +'<h4>Stepwise treatment</h4><div class="ans-tbl"><table><tr><th>Step</th><th>Agent</th><th>Note</th></tr>'+QA.tbl.map(r=>'<tr><td>'+r[0]+'</td><td style="color:var(--tx);font-weight:600">'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table></div>'
+  +blk('p','For this patient',QA.fp)+blk('s','Safety and caveats',QA.sf)
+  +'<div class="ans-src"><div class="hd">'+ic('book',16)+'Sources<span>4 cited · 2 guidelines, 2 journals</span></div><ol>'+QA.src.map(x=>'<li data-s="'+x[0]+'"><span class="n">'+x[0]+'</span><div><div class="t">'+x[3]+'</div><div class="d">'+x[4]+'</div><div class="b"><span class="badge '+x[1]+'">'+x[2]+'</span>'+(x[5]?'<span class="badge j">'+x[5]+'</span><span class="badge j">'+x[6]+'</span>':'')+'</div></div></li>').join('')+'</ol></div>'
+  +'<div class="ans-act"><span class="cp">'+ic('copy',15)+'Copy response</span></div>'
+  +'<h4>What you might want to ask next</h4><div class="ans-fu">'+QA.fu.map(q=>'<span>'+q+ic('arrow',14)+'</span>').join('')+'</div></div>';
+}
+function webApp(){
+  return '<div class="wa-chrome"><i></i><i></i><i></i><span>app.medask.example/chat</span></div><div class="wa-app"><aside class="wa-sb"><div class="lg" id="webLogo"></div><div class="wa-new">'+ic('edit',16)+'New chat</div><div class="wa-nav">'+ic('search',18)+'Search<span style="margin-left:auto;font-size:12px;color:var(--tx3);font-weight:400">Ctrl K</span></div><div class="wa-lbl">Today</div><div class="wa-rc on">Antihypertensives in diabetes and CKD</div><div class="wa-rc">ESC atrial fibrillation guidelines 2024</div><div class="wa-lbl">This week</div><div class="wa-rc">Empagliflozin and diuretics</div><div class="wa-rc">Escalating beyond metformin in T2DM</div><div class="wa-lbl">Older</div><div class="wa-rc">Anticoagulation in AF with CKD</div><div class="wa-foot"><div class="ph-bud">Today\'s usage · 62% · resets at 12:00 AM<i></i></div><div class="ph-user"><span class="ph-av">PN</span><span style="flex:1">Dr Priya Nair<small>Cardiology · India</small></span><span style="color:var(--tx3)">'+ic('gear',16)+'</span></div></div></aside>'
+  +'<div class="wa-main"><div class="wa-top"><h5>Antihypertensives in diabetes and CKD</h5><span class="wa-tb">'+ic('doc',15)+'Summarise</span></div>'
+  +'<div class="wa-scroll" id="waScroll"><div class="wa-col"><div class="wa-q">'+QA.q+'</div><div class="wa-who"><span>'+logo('m','full',14)+'</span>MedAsk</div>'+answer()+'</div><div class="cpop theme" id="cpop"></div></div>'
+  +'<div class="wa-comp"><div class="wa-box"><div class="in">Ask a follow-up question</div><div class="rw"><span class="ph-ib" style="width:28px;height:28px">'+ic('clip',16)+'</span><span class="ph-ib" style="width:28px;height:28px">'+ic('mic',16)+'</span><span class="ph-mode">Thinking'+ic('chev',12)+'</span><span style="flex:1"></span><span class="wa-send">'+ic('up',16)+'</span></div></div><div class="wa-note">Answers are AI-generated for licensed professionals only. Always verify.</div></div></div></div>';
+}
+document.getElementById('web').innerHTML=webApp();
+/* citations: click jumps to the source inside its own scroller, hover shows a card on web */
+document.addEventListener('click',e=>{const c=e.target.closest('.ct');if(!c)return;const sc=c.closest('.wa-scroll,.ph-body');if(!sc)return;
+  const li=sc.querySelector('.ans-src li[data-s="'+c.dataset.n+'"]');if(!li)return;
+  sc.querySelectorAll('.ans-src li.hl').forEach(x=>x.classList.remove('hl'));li.classList.add('hl');
+  const top=li.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-sc.clientHeight/2+li.offsetHeight/2;sc.scrollTo({top:Math.max(0,top)});
+  setTimeout(()=>li.classList.remove('hl'),2600)});
+const waS=document.getElementById('waScroll'),cpop=document.getElementById('cpop');
+waS.addEventListener('mouseover',e=>{const c=e.target.closest('.ct');if(!c)return;const x=QA.src[c.dataset.n-1];
+  cpop.innerHTML='<div style="display:flex;gap:6px"><span class="badge '+x[1]+'">'+x[2]+'</span>'+(x[5]?'<span class="badge j">'+x[5]+'</span><span class="badge j">'+x[6]+'</span>':'')+'</div><div class="t">'+x[3]+'</div><div class="d">'+x[4]+'</div><div class="j">Click to jump to source '+x[0]+'</div>';
+  const r=c.getBoundingClientRect(),s=waS.getBoundingClientRect();cpop.classList.add('show');
+  let l=r.left-s.left-20;l=Math.max(8,Math.min(l,waS.clientWidth-296));let t=r.bottom-s.top+waS.scrollTop+6;
+  if(r.bottom-s.top+cpop.offsetHeight+12>waS.clientHeight)t=r.top-s.top+waS.scrollTop-cpop.offsetHeight-6;
+  cpop.style.left=l+'px';cpop.style.top=t+'px'});
+waS.addEventListener('mouseout',e=>{if(e.target.closest('.ct'))cpop.classList.remove('show')});
+
+function phone(kind,dark){
+  const lv=dark?'dark':'full';
+  const st='<div class="ph-st"><span>9:41</span><span>●●●</span></div>';
+  const top=t=>'<div class="ph-top"><span class="ph-ib">'+ic('menu')+'</span><div class="ph-title">'+t+'</div><span class="ph-ib">'+ic('edit')+'</span></div>';
+  const comp=ph=>'<div class="ph-comp"><div class="ph-in">'+ph+'</div><div class="ph-row"><span class="ph-ib" style="width:28px;height:28px">'+ic('plus',18)+'</span><span class="ph-mode">Instant'+ic('chev',12)+'</span><span style="flex:1"></span><span class="ph-send">'+ic('up',16)+'</span></div></div><div class="ph-disc">AI-generated, for licensed professionals. Always verify.</div>';
+  const chat=st+top('<span>Antihypertensives in CKD</span>'+ic('chev',14))+'<div class="ph-body scroll"><div class="ph-q">'+QA.q+'</div>'+answer()+'</div>'+comp('Ask a follow-up');
+  let inner;
+  if(kind==='chat')inner=chat;
+  else if(kind==='home')inner=st+top('')+'<div class="ph-home">'+logo('m',lv,40)+'<h6>How can we help today, Priya?</h6><p class="ph-sub">Answers from your guideline library, PubMed and the web, with every claim cited.</p><div class="ph-try"><div class="ph-lbl" style="padding-left:0">Try asking</div><span>When should I start an SGLT2 inhibitor in CKD?'+ic('arrow',14)+'</span><span>Anticoagulation in AF with an eGFR of 25'+ic('arrow',14)+'</span></div></div>'+comp('Ask a clinical question');
+  else inner=chat+'<div class="ph-scrim"></div><div class="ph-drawer"><div class="lg">'+logo('h',lv,24)+'</div><div class="ph-newc">'+ic('edit',15)+'New chat</div><div class="ph-search">'+ic('search',14)+'Search conversations</div><div class="ph-lbl">Today</div><div class="ph-rc on">Antihypertensives in CKD</div><div class="ph-rc">ESC atrial fibrillation 2024</div><div class="ph-lbl">This week</div><div class="ph-rc">Empagliflozin and diuretics</div><div class="ph-rc">Beyond metformin in T2DM</div><div class="ph-lbl">Older</div><div class="ph-rc">Anticoagulation in AF with CKD</div><div class="ph-foot"><div class="ph-bud">Today\'s usage · 62% · resets at 12:00 AM<i></i></div><div class="ph-user"><span class="ph-av">PN</span><span style="flex:1">Dr Priya Nair<small>Cardiology · India</small></span><span style="color:var(--tx3)">'+ic('gear',16)+'</span></div></div></div>';
+  return '<div class="ph theme'+(dark?' dark':'')+'">'+inner+'</div>';
+}
+const PH=[['home','New chat'],['chat','Conversation'],['menu','Menu']];
+['phL','phD'].forEach((id,i)=>document.getElementById(id).innerHTML=PH.map(p=>'<figure>'+phone(p[0],i===1)+'<figcaption>'+p[1]+'</figcaption></figure>').join(''));
+const pfI=document.getElementById('pfI'),pfA=document.getElementById('pfA');
+function pf(a){['phL','phD'].forEach(id=>document.getElementById(id).classList.toggle('and',a));pfI.setAttribute('aria-pressed',!a);pfA.setAttribute('aria-pressed',a)}
+pfI.onclick=()=>pf(false);pfA.onclick=()=>pf(true);
+
+/* toggles */
+const spec=document.getElementById('spec'),mL=document.getElementById('mL'),mD=document.getElementById('mD');
+function mode(d){spec.classList.toggle('dark',d);mL.setAttribute('aria-pressed',!d);mD.setAttribute('aria-pressed',d)}
+mL.onclick=()=>mode(false);mD.onclick=()=>mode(true);
+const web=document.getElementById('web'),vO=document.getElementById('vOld'),vN=document.getElementById('vNew'),wc=document.getElementById('webCap');
+function ver(o){web.classList.toggle('old',o);vO.setAttribute('aria-pressed',o);vN.setAttribute('aria-pressed',!o);
+  document.getElementById('webLogo').innerHTML=logo('h',o?'white':'full',26);
+  wc.textContent=o?'Current prototype: navy gradient sidebar, teal bubble, a tinted summary panel, teal bullets, bare superscript citations, Manrope. Brand colour is on everything, so nothing stands out. Its colours, font and logo also differ from the brand file.':'Revised: neutral surfaces, Inter, one blue action per area. Colour carries meaning only: teal citation chips and source badges, and three tinted answer blocks for key points, this patient, and safety. The answer and its sources are the loudest things on screen.'}
+vO.onclick=()=>ver(true);vN.onclick=()=>ver(false);ver(false);
+
+const mkp=document.getElementById('mkp'),mkW=document.getElementById('mkW'),mkM=document.getElementById('mkM');
+function mkv(m){mkp.classList.toggle('m',m);mkW.setAttribute('aria-pressed',!m);mkM.setAttribute('aria-pressed',m)}
+mkW.onclick=()=>mkv(false);mkM.onclick=()=>mkv(true);
+
+/* nav highlight */
+const links=[...document.querySelectorAll('nav.side a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('main>section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

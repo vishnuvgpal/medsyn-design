@@ -28,3 +28,5 @@ Screenshots in `public/screens/` are plain image files. Only the page is encrypt
 | Recommended marketing pages | `src/data/marketing-pages.json` | Edited by hand |
 
 Tokens are in `source/tokens/`. Values in the hub come from there.
+
+The live page is https://medsyn-design.vercel.app. Pushes to `main` publish it.

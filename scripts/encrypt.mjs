@@ -72,14 +72,12 @@ button:disabled{opacity:.6;cursor:wait}
 </form>
 <script>
 (function () {
-  var SALT = "${b64(salt)}", IV = "${b64(iv)}", DATA = "${b64(data)}", ITER = ${ITERATIONS}, STORE = "medsyn-hub-key";
+  var SALT = "${b64(salt)}", IV = "${b64(iv)}", DATA = "${b64(data)}", ITER = ${ITERATIONS};
   function bytes(text) { var raw = atob(text), out = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out; }
-  function b64(buffer) { var out = "", view = new Uint8Array(buffer); for (var i = 0; i < view.length; i++) out += String.fromCharCode(view[i]); return btoa(out); }
   function open(raw) {
     return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"])
       .then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(IV) }, key, bytes(DATA)); })
       .then(function (plain) {
-        try { sessionStorage.setItem(STORE, b64(raw)); } catch (e) {}
         var html = new TextDecoder().decode(plain);
         document.open(); document.write(html); document.close();
       });
@@ -89,8 +87,6 @@ button:disabled{opacity:.6;cursor:wait}
       .then(function (base) { return crypto.subtle.deriveBits({ name: "PBKDF2", salt: bytes(SALT), iterations: ITER, hash: "SHA-256" }, base, 256); });
   }
   var form = document.getElementById("form"), field = document.getElementById("pw"), err = document.getElementById("err"), go = document.getElementById("go");
-  // Stay signed in for this browser tab, so a refresh does not ask again.
-  try { var saved = sessionStorage.getItem(STORE); if (saved) open(bytes(saved)).catch(function () { sessionStorage.removeItem(STORE); }); } catch (e) {}
   form.addEventListener("submit", function (event) {
     event.preventDefault(); err.textContent = ""; field.removeAttribute("aria-invalid"); go.disabled = true;
     derive(field.value).then(open).catch(function () {

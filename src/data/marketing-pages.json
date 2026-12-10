@@ -1,132 +1,591 @@
-[
- {
-  "page": "Landing page",
-  "purpose": "Main entry, what MedSyn is, who it is for",
-  "pending": [
-   "Content",
-   "Design",
-   "Development"
+{
+ "landing": [
+  [
+   "Announcement bar",
+   "One line for a launch, a new guideline set or a partner story. Optional, and removable without changing the page."
+  ],
+  [
+   "Header",
+   "Logo, then How it works, Specialties, Evidence library and For partners. Sign in and Request access sit on the right."
+  ],
+  [
+   "Hero",
+   "One promise in a sentence, the ask box shown with a real clinical question, and two actions: Request access and See how it works. The ask box is the hero, not a stock photo."
+  ],
+  [
+   "Sources strip",
+   "The guideline bodies and journals MedSyn reads, named in one row. Using their logos needs permission from each body."
+  ],
+  [
+   "A real answer",
+   "One complete question and answer at full size: key points, details, citations and references. This is the strongest proof on the page, so it comes early."
+  ],
+  [
+   "How it works",
+   "Three steps: ask in plain language, MedSyn reads the guidelines and literature, you get an answer with every claim cited."
+  ],
+  [
+   "Why doctors can rely on it",
+   "Every claim carries its source. Your organisation's guidelines come first. Built for licensed professionals only. A plain statement of what MedSyn does not do."
+  ],
+  [
+   "Specialties",
+   "A grid of the specialties covered, each linking to its own page."
+  ],
+  [
+   "For hospitals and sponsors",
+   "A band for institutions and sponsors: access codes, team access, and a route to the partner page."
+  ],
+  [
+   "Clinical governance",
+   "Who reviews the evidence library and how often, with the advisory board named once it exists."
+  ],
+  [
+   "Security and compliance",
+   "Where data is hosted, how questions are handled, MedSyn's regulatory status by region, and a link to the Trust centre. Badges appear only for certifications actually held."
+  ],
+  [
+   "What doctors say",
+   "Two or three quotes from practising doctors, with name, specialty and hospital. Added when real quotes are available."
+  ],
+  [
+   "Questions",
+   "Five or six common questions, linking to the full FAQ."
+  ],
+  [
+   "Closing action and footer",
+   "Request access once more, then the footer: site links, legal links, contact, and the clinical disclaimer in full."
   ]
- },
- {
-  "page": "About us",
-  "purpose": "Company, team, clinical governance",
-  "pending": [
-   "Content",
-   "Design",
-   "Development"
-  ]
- },
- {
-  "page": "Contact us",
-  "purpose": "Enquiry form and contact details",
-  "pending": [
-   "Content",
-   "Design",
-   "Development",
-   "Form integration",
-   "Email integration"
-  ]
- },
- {
-  "page": "Blog listing",
-  "purpose": "List of articles",
-  "pending": [
-   "Design",
-   "Development",
-   "WordPress or CMS integration"
-  ]
- },
- {
-  "page": "Blog article",
-  "purpose": "Single article template",
-  "pending": [
-   "Content",
-   "Design",
-   "Development",
-   "WordPress or CMS integration"
-  ]
- },
- {
-  "page": "Specialty: Cardiology",
-  "purpose": "How MedSyn serves the specialty",
-  "pending": [
-   "Content",
-   "Design",
-   "Development"
-  ]
- },
- {
-  "page": "Specialty: Diabetology and endocrinology",
-  "purpose": "How MedSyn serves the specialty",
-  "pending": [
-   "Content",
-   "Design",
-   "Development"
-  ]
- },
- {
-  "page": "Specialty: Pulmonology",
-  "purpose": "How MedSyn serves the specialty",
-  "pending": [
-   "Content",
-   "Design",
-   "Development"
-  ]
- },
- {
-  "page": "Specialty: Internal medicine",
-  "purpose": "How MedSyn serves the specialty",
-  "pending": [
-   "Content",
-   "Design",
-   "Development"
-  ]
- },
- {
-  "page": "Specialty: Nephrology",
-  "purpose": "How MedSyn serves the specialty",
-  "pending": [
-   "Content",
-   "Design",
-   "Development"
-  ]
- },
- {
-  "page": "Specialty: Oncology",
-  "purpose": "How MedSyn serves the specialty",
-  "pending": [
-   "Content",
-   "Design",
-   "Development"
-  ]
- },
- {
-  "page": "For hospitals and sponsors",
-  "purpose": "Access codes and institutional use",
-  "pending": [
-   "Content",
-   "Design",
-   "Development",
-   "Form integration",
-   "Email integration"
-  ]
- },
- {
-  "page": "FAQ",
-  "purpose": "Common questions",
-  "pending": [
-   "Content",
-   "Design",
-   "Development"
-  ]
- },
- {
-  "page": "Terms of use, Privacy policy, Clinical disclaimer",
-  "purpose": "Legal pages",
-  "pending": [
-   "Approved legal text",
-   "Development"
-  ]
- }
-]
+ ],
+ "groups": [
+  {
+   "name": "Product",
+   "intro": "What MedSyn is and what it reads. These pages carry the navigation in the sample website.",
+   "pages": [
+    {
+     "page": "Landing page",
+     "when": "Launch",
+     "purpose": "The main entry. Says what MedSyn is, who it is for and why its answers can be trusted, and moves a doctor or a sponsor to request access. The section plan is above.",
+     "contains": [
+      "Fourteen sections, listed above",
+      "Request access action repeated at top and bottom"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development",
+      "Form integration"
+     ]
+    },
+    {
+     "page": "How it works",
+     "when": "Launch",
+     "purpose": "Explains the path from a question to a cited answer, so a doctor understands what happens before trusting the result. It also sets expectations: MedSyn supports a clinical decision and does not make it.",
+     "contains": [
+      "Question, search, answer, in steps with screens",
+      "How sources are chosen and ranked",
+      "How citations and references appear",
+      "Speed modes and what each is for",
+      "Limits: what MedSyn will not answer"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development"
+     ]
+    },
+    {
+     "page": "Evidence library",
+     "when": "Launch",
+     "purpose": "Shows what MedSyn reads. A doctor's first question is \"where does this come from\", and this page answers it with the guideline bodies, textbooks and journals in the library, by specialty and region.",
+     "contains": [
+      "Guideline bodies and editions covered, by specialty",
+      "India, EU and international sources shown separately",
+      "How often the library is updated",
+      "How an organisation adds its own guidelines",
+      "How to suggest a missing source"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development",
+      "Source list from the content team",
+      "Permission for publisher names and logos"
+     ]
+    },
+    {
+     "page": "Specialties overview",
+     "when": "Launch",
+     "purpose": "One page listing every specialty covered, for doctors who arrive looking for their own field.",
+     "contains": [
+      "Grid of specialties with one line each",
+      "Link to each specialty page"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development"
+     ]
+    },
+    {
+     "page": "Specialty pages",
+     "when": "Launch",
+     "purpose": "One page per specialty, in the layout of the sample website: Cardiology, Diabetology and endocrinology, Pulmonology, Internal medicine, Nephrology, Oncology. Each shows how MedSyn answers that specialty's questions and which guidelines it draws on.",
+     "contains": [
+      "Specialty headline and a real sample question",
+      "The guidelines covered for that specialty",
+      "Two or three typical use cases",
+      "A quote from a doctor in that specialty"
+     ],
+     "pending": [
+      "Content for each specialty",
+      "Development",
+      "Clinical review of sample answers"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Who it is for",
+   "intro": "Separate pages for the three audiences, because each one decides differently.",
+   "pages": [
+    {
+     "page": "For doctors",
+     "when": "Launch",
+     "purpose": "Speaks to the individual doctor: what MedSyn does in a clinic day, how to get access, and what it costs them (nothing, when a sponsor covers it).",
+     "contains": [
+      "A day-in-clinic walk-through",
+      "How access codes work",
+      "Web and phone browser use",
+      "Request access form"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development",
+      "Form integration"
+     ]
+    },
+    {
+     "page": "For hospitals and institutions",
+     "when": "Soon after launch",
+     "purpose": "For a hospital or group that wants MedSyn for its doctors: team access, the organisation's own guidelines placed first, and how usage is managed.",
+     "contains": [
+      "Team access and administration",
+      "Adding the organisation's own protocols",
+      "Security and data handling summary, linking to the Trust centre",
+      "Enquiry form"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development",
+      "Form integration",
+      "Email integration"
+     ]
+    },
+    {
+     "page": "For partners and sponsors",
+     "when": "Launch",
+     "purpose": "For sponsors who fund access for doctors. Explains access codes, what a sponsor does and does not see, and the independence of answers from any sponsor.",
+     "contains": [
+      "How sponsored access works",
+      "Editorial independence statement",
+      "What usage reporting a sponsor receives",
+      "Partner enquiry form"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development",
+      "Form integration",
+      "Email integration",
+      "Legal review of sponsorship wording by country"
+     ]
+    },
+    {
+     "page": "Request access",
+     "when": "Launch",
+     "purpose": "The single destination for every Request access button. Collects the details needed to verify a doctor or route a sponsor enquiry.",
+     "contains": [
+      "Short form: name, role, specialty, registration number, country",
+      "Confirmation message and email"
+     ],
+     "pending": [
+      "Design",
+      "Development",
+      "Form integration",
+      "Email integration"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Trust, safety and compliance",
+   "intro": "Comparable products give this area as much space as the product itself. Each page states plainly which rules apply and what MedSyn does about them. Nothing here should claim a certification or status that has not been obtained.",
+   "pages": [
+    {
+     "page": "Trust centre",
+     "when": "Launch",
+     "purpose": "The one place a hospital, sponsor or regulator looks first. Summarises security, data protection and regulatory status, and links to the detailed pages below.",
+     "contains": [
+      "Summary of how data is stored and protected",
+      "Regulatory status by region",
+      "Certifications held, and those in progress marked as such",
+      "Sub-processors and hosting locations",
+      "Contact for security and privacy questions"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development",
+      "Regulatory and legal review"
+     ]
+    },
+    {
+     "page": "Clinical safety and responsible AI",
+     "when": "Launch",
+     "purpose": "States what MedSyn is intended for and what it is not. Covers how answers are produced, how they are checked, known limits of AI answers, and the doctor's responsibility to verify.",
+     "contains": [
+      "Intended use and intended users",
+      "How answers are grounded in sources",
+      "Known limits, including the risk of wrong answers",
+      "How to report an incorrect answer",
+      "How answers are tested before each release"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development",
+      "Clinical review",
+      "Regulatory review"
+     ]
+    },
+    {
+     "page": "Medical device and AI regulation",
+     "when": "Launch",
+     "purpose": "Sets out where MedSyn stands under medical device and AI rules in each market: the CDSCO guidance on medical device software in India, and the Medical Device Regulation and the AI Act in the EU. The position depends on intended purpose and must be written by a regulatory adviser.",
+     "contains": [
+      "Intended purpose statement",
+      "Status in India",
+      "Status in the EU and the UK",
+      "What changes when new features are released"
+     ],
+     "pending": [
+      "Regulatory determination by Centrix",
+      "Approved text",
+      "Development"
+     ]
+    },
+    {
+     "page": "Data protection: India",
+     "when": "Launch",
+     "purpose": "Explains how MedSyn handles personal data under the Digital Personal Data Protection Act and its Rules: what is collected, why, how long it is kept, and how a person asks for access, correction or deletion.",
+     "contains": [
+      "Data collected and purpose",
+      "Retention periods",
+      "Rights and how to exercise them",
+      "Hosting location",
+      "Privacy contact"
+     ],
+     "pending": [
+      "Approved text",
+      "Legal review",
+      "Development"
+     ]
+    },
+    {
+     "page": "Data protection: EU and UK",
+     "when": "Before EU launch",
+     "purpose": "The same for the GDPR and the UK GDPR: lawful basis, health data as a special category, processors, transfers outside the region, and the rights of data subjects.",
+     "contains": [
+      "Lawful basis and special category data",
+      "Processors and sub-processors",
+      "International transfers",
+      "Rights and how to exercise them",
+      "Data protection contact"
+     ],
+     "pending": [
+      "Approved text",
+      "Legal review",
+      "Development"
+     ]
+    },
+    {
+     "page": "Security",
+     "when": "Launch",
+     "purpose": "Describes how the service is protected, for hospital IT and procurement teams: hosting, encryption, access control, testing and incident response.",
+     "contains": [
+      "Hosting and encryption",
+      "Access control and audit logs",
+      "Penetration testing",
+      "How to report a vulnerability",
+      "Incident response"
+     ],
+     "pending": [
+      "Content from engineering",
+      "Design",
+      "Development"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Company",
+   "intro": "Who is behind MedSyn. Doctors and hospitals check this before trusting a clinical tool.",
+   "pages": [
+    {
+     "page": "About us",
+     "when": "Launch",
+     "purpose": "The company, its mission and the people responsible for the product and its clinical content.",
+     "contains": [
+      "Mission",
+      "Team",
+      "Clinical governance in brief",
+      "Company and registration details"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development"
+     ]
+    },
+    {
+     "page": "Clinical advisory board",
+     "when": "Soon after launch",
+     "purpose": "Names the clinicians who guide the evidence library and review answers, with their specialty and affiliation. Comparable products show this on the home page.",
+     "contains": [
+      "Board members with specialty and affiliation",
+      "What the board reviews and how often"
+     ],
+     "pending": [
+      "Board to be appointed",
+      "Content",
+      "Design",
+      "Development"
+     ]
+    },
+    {
+     "page": "News and announcements",
+     "when": "Soon after launch",
+     "purpose": "Company news: new guideline sets, new specialties, partnerships and certifications as they are obtained.",
+     "contains": [
+      "List of announcements",
+      "Single announcement template"
+     ],
+     "pending": [
+      "Design",
+      "Development",
+      "WordPress or CMS integration"
+     ]
+    },
+    {
+     "page": "Contact us",
+     "when": "Launch",
+     "purpose": "Enquiry form and contact details, with separate routes for support, partnerships, press and privacy.",
+     "contains": [
+      "Enquiry form with a reason selector",
+      "Support and privacy email addresses",
+      "Registered address"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development",
+      "Form integration",
+      "Email integration"
+     ]
+    },
+    {
+     "page": "Careers",
+     "when": "Later",
+     "purpose": "Open roles, if and when the company hires through the site.",
+     "contains": [
+      "List of roles",
+      "Single role template"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Resources",
+   "intro": "Content that brings doctors to the site and helps them once they are using MedSyn.",
+   "pages": [
+    {
+     "page": "Blog listing",
+     "when": "Soon after launch",
+     "purpose": "List of articles: guideline updates explained, clinical topics, and product news written for doctors.",
+     "contains": [
+      "Article cards with category and date",
+      "Category filter",
+      "Search"
+     ],
+     "pending": [
+      "Design",
+      "Development",
+      "WordPress or CMS integration"
+     ]
+    },
+    {
+     "page": "Blog article",
+     "when": "Soon after launch",
+     "purpose": "The single article template. Clinical articles carry an author, a reviewer and a review date.",
+     "contains": [
+      "Title, author, clinical reviewer, date",
+      "Body with references",
+      "Related articles"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development",
+      "WordPress or CMS integration"
+     ]
+    },
+    {
+     "page": "Help centre",
+     "when": "Soon after launch",
+     "purpose": "How-to guides for doctors: getting access, asking good questions, reading citations, attaching documents.",
+     "contains": [
+      "Guide categories",
+      "Single guide template",
+      "Search"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development",
+      "WordPress or CMS integration"
+     ]
+    },
+    {
+     "page": "FAQ",
+     "when": "Launch",
+     "purpose": "Common questions from doctors, hospitals and sponsors, grouped by audience.",
+     "contains": [
+      "Access and accounts",
+      "Sources and accuracy",
+      "Privacy and data",
+      "Sponsorship"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development"
+     ]
+    },
+    {
+     "page": "What's new",
+     "when": "Later",
+     "purpose": "A dated list of product changes, so returning doctors see what has improved.",
+     "contains": [
+      "Dated entries",
+      "Link from the app"
+     ],
+     "pending": [
+      "Content",
+      "Design",
+      "Development",
+      "WordPress or CMS integration"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Legal",
+   "intro": "Linked from the footer of every page and from the sign-in screens.",
+   "pages": [
+    {
+     "page": "Terms of use",
+     "when": "Launch",
+     "purpose": "The agreement a doctor accepts on creating an account.",
+     "contains": [
+      "Approved legal text"
+     ],
+     "pending": [
+      "Approved legal text",
+      "Development"
+     ]
+    },
+    {
+     "page": "Privacy policy",
+     "when": "Launch",
+     "purpose": "What personal data is collected and how it is used, for the website and the app.",
+     "contains": [
+      "Approved legal text"
+     ],
+     "pending": [
+      "Approved legal text",
+      "Development"
+     ]
+    },
+    {
+     "page": "Clinical disclaimer",
+     "when": "Launch",
+     "purpose": "States that MedSyn is a reference tool for licensed professionals, that answers are AI-generated, and that the doctor remains responsible for clinical decisions.",
+     "contains": [
+      "Approved legal text"
+     ],
+     "pending": [
+      "Approved legal text",
+      "Clinical and regulatory review",
+      "Development"
+     ]
+    },
+    {
+     "page": "Usage policy",
+     "when": "Launch",
+     "purpose": "What the service may and may not be used for, including entering patient details.",
+     "contains": [
+      "Approved legal text"
+     ],
+     "pending": [
+      "Approved legal text",
+      "Development"
+     ]
+    },
+    {
+     "page": "Cookie policy and consent",
+     "when": "Launch",
+     "purpose": "Lists the cookies the website sets and lets a visitor accept or decline them. Needed before any analytics is switched on.",
+     "contains": [
+      "Cookie list",
+      "Consent banner on every page"
+     ],
+     "pending": [
+      "Approved legal text",
+      "Design",
+      "Development",
+      "Consent tool integration"
+     ]
+    },
+    {
+     "page": "Accessibility statement",
+     "when": "Soon after launch",
+     "purpose": "States the accessibility standard the site and app work to and how to report a problem. Hospital buyers often ask for it.",
+     "contains": [
+      "Standard followed",
+      "Known gaps",
+      "Contact"
+     ],
+     "pending": [
+      "Accessibility review",
+      "Content",
+      "Development"
+     ]
+    }
+   ]
+  }
+ ],
+ "alsoNeeded": [
+  "Page not found (404) and error pages",
+  "Search engine basics: page titles, descriptions, sitemap and social share images",
+  "Analytics, switched on only after cookie consent",
+  "A regional switch if content or legal text differs between India and the EU"
+ ]
+}

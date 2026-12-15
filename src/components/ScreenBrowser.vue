@@ -13,6 +13,13 @@ const props = defineProps<{
   base: string
 }>()
 const NOT_BUILT = 'Designed, backend not built'
+const PATIENTS_NOTE = 'The patient layer is not built in the backend. This design is based on what we know of the product today and will change as it is built.'
+const MENU_NOTE = 'The menu on every signed-in screen shows the Patients section and a usage card. The Patients section is not built in the backend. The usage card may need a relook once it is matched with the backend.'
+// Screens that carry a note of their own, outside the Patients group.
+const REVIEW: Record<string, string> = { C9: 'Usage card to be reviewed against the backend' }
+function screenTag(id: string, tag?: string): string | undefined {
+  return tag ?? REVIEW[id]
+}
 
 // Every state in reading order, so the panel can step through all of them.
 const flat = computed<FlatState[]>(() =>
@@ -23,7 +30,7 @@ const flat = computed<FlatState[]>(() =>
         screenId: screen.id,
         screenName: screen.name,
         group: group.name,
-        tag: group.name === 'Patients' ? NOT_BUILT : screen.tag,
+        tag: group.name === 'Patients' ? NOT_BUILT : screenTag(screen.id, screen.tag),
       })),
     ),
   ),
@@ -46,6 +53,7 @@ function jump(name: string): void {
   <div class="page">
     <h1 class="page-title">{{ title }}</h1>
     <p class="page-lead">{{ flat.length }} states across {{ screenCount }} screens. {{ hint }}</p>
+    <p class="page-note">{{ MENU_NOTE }}</p>
 
     <nav class="jump" aria-label="Areas">
       <button v-for="group in groups" :key="group.name" @click="jump(group.name)">{{ group.name }}</button>
@@ -56,12 +64,13 @@ function jump(name: string): void {
         <h2>{{ group.name }}</h2>
         <span v-if="group.name === 'Patients'" class="tag">{{ NOT_BUILT }}</span>
       </header>
+      <p v-if="group.name === 'Patients'" class="area-note">{{ PATIENTS_NOTE }}</p>
       <div class="area-card">
         <div v-for="screen in group.screens" :key="group.name + screen.id" class="row">
           <button class="row-name" @click="openState(screen.states[0].id)">
             <span class="row-id">{{ screen.id }}</span>
             <span>{{ screen.name }}</span>
-            <span v-if="screen.tag && group.name !== 'Patients'" class="tag">{{ screen.tag }}</span>
+            <span v-if="screenTag(screen.id, screen.tag) && group.name !== 'Patients'" class="tag">{{ screenTag(screen.id, screen.tag) }}</span>
           </button>
           <ul class="row-states">
             <li v-for="state in screen.states" :key="state.id">
@@ -84,6 +93,8 @@ function jump(name: string): void {
 .area { margin-top: 28px; scroll-margin-top: calc(var(--header-h) + 56px); }
 .area-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .area-head h2 { font-size: 18px; line-height: 28px; font-weight: 600; }
+.page-note { max-width: 720px; margin-top: 10px; padding: 10px 14px; border: 1px solid var(--n-200); border-left: 3px solid var(--teal-700); border-radius: 8px; background: #fff; color: var(--n-700); }
+.area-note { max-width: 720px; margin: -2px 0 12px; color: var(--n-600, var(--n-700)); }
 .area-card { background: #fff; border: 1px solid var(--n-200); border-radius: 12px; overflow: hidden; }
 .row { display: grid; grid-template-columns: 260px 1fr; gap: 16px; padding: 14px 16px; border-top: 1px solid var(--n-100); }
 .row:first-child { border-top: 0; }

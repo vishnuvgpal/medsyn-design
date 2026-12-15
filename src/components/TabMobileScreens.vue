@@ -1,14 +1,20 @@
-<template>
-  <div class="page soon">
-    <div class="soon-card">
-      <h1 class="page-title">To be built</h1>
-      <p class="page-lead">This section will be updated soon.</p>
-    </div>
-  </div>
-</template>
+<script setup lang="ts">
+import groups from '../data/mobile-screens.json'
+import ScreenBrowser from './ScreenBrowser.vue'
+import type { DeviceOption, ScreenGroup } from '../types'
 
-<style scoped>
-.soon { display: flex; justify-content: center; padding-top: 96px; }
-.soon-card { text-align: center; padding: 48px 56px; background: #fff; border: 1px dashed var(--n-300); border-radius: 16px; }
-.soon-card .page-lead { margin-top: 8px; }
-</style>
+const devices: DeviceOption[] = [
+  { id: 'android', label: 'Android', kind: 'phone', ratio: 412 / 915 },
+  { id: 'ios', label: 'iOS', kind: 'phone', ratio: 393 / 852 },
+]
+</script>
+
+<template>
+  <ScreenBrowser
+    title="Mobile screens"
+    hint="This is the MedSyn mobile app. Select a screen or a state to view it on Android or iOS, in light or dark."
+    :groups="groups as ScreenGroup[]"
+    :devices="devices"
+    base="/mobile"
+  />
+</template>

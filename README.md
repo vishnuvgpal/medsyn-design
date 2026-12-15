@@ -24,6 +24,7 @@ Screenshots in `public/screens/` are plain image files. Only the page is encrypt
 | Part | Source | How it is produced |
 |---|---|---|
 | Web screens (`public/screens/`, `src/data/screens.json`) | The Vue reference build of the doctor app, sample-data mode | `scripts/capture.py` takes the screenshots, `scripts/build_screens.py` converts them to WebP and writes the list |
+| Mobile screens (`public/mobile/`, `src/data/mobile-screens.json`) | The mobile app Figma file, exported from Figma as PNG at 2x | `scripts/build_mobile.py` converts the export zips to WebP and writes the list |
 | Design system and sample website (`src/embedded/`) | `source/design-system.html` and `source/medsyn-logo.svg` | `scripts/build_docs.py` |
 | Recommended marketing pages | `src/data/marketing-pages.json` | Edited by hand |
 

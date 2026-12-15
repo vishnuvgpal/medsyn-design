@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import type { Device, FlatState, Theme } from '../types'
+import type { DeviceOption, FlatState, Theme } from '../types'
 
-const props = defineProps<{ states: FlatState[]; index: number }>()
+const props = defineProps<{ states: FlatState[]; index: number; devices: DeviceOption[]; base: string }>()
 const emit = defineEmits<{ (event: 'update:index', value: number): void; (event: 'close'): void }>()
 
-const device = ref<Device>('web')
+const device = ref<string>(props.devices[0].id)
 const theme = ref<Theme>('light')
 const loaded = ref<boolean>(false)
 const failed = ref<boolean>(false)
@@ -13,9 +13,12 @@ const panel = ref<HTMLElement | null>(null)
 
 const state = computed<FlatState>(() => props.states[props.index])
 // A state that exists at one size only is shown at that size, whatever the switch says.
-const shownDevice = computed<Device>(() => (state.value.views.includes(device.value) ? device.value : state.value.views[0]))
+const shown = computed<DeviceOption>(() => {
+  const id = state.value.views.includes(device.value) ? device.value : state.value.views[0]
+  return props.devices.find((option) => option.id === id) ?? props.devices[0]
+})
 // The image address is only built for the state on screen, so nothing loads until it is opened.
-const src = computed<string>(() => `/screens/${shownDevice.value}-${theme.value}/${state.value.id}.webp`)
+const src = computed<string>(() => `${props.base}/${shown.value.id}-${theme.value}/${state.value.id}.webp`)
 
 watch(src, () => { loaded.value = false; failed.value = false })
 
@@ -54,14 +57,15 @@ onBeforeUnmount(() => {
 
       <div class="panel-bar">
         <div class="seg" role="group" aria-label="Size">
-          <button :aria-pressed="shownDevice === 'web'" :disabled="!state.views.includes('web')" @click="device = 'web'">Web</button>
-          <button :aria-pressed="shownDevice === 'mobile'" :disabled="!state.views.includes('mobile')" @click="device = 'mobile'">Mobile</button>
+          <button v-for="option in devices" :key="option.id" :aria-pressed="shown.id === option.id" :disabled="!state.views.includes(option.id)" @click="device = option.id">
+            {{ option.label }}
+          </button>
         </div>
         <div class="seg" role="group" aria-label="Appearance">
           <button :aria-pressed="theme === 'light'" @click="theme = 'light'">Light</button>
           <button :aria-pressed="theme === 'dark'" @click="theme = 'dark'">Dark</button>
         </div>
-        <span v-if="state.group === 'Patients'" class="tag">Designed, backend not built</span>
+        <span v-if="state.tag" class="tag">{{ state.tag }}</span>
         <div class="panel-step">
           <button class="icon-btn" aria-label="Previous state" :disabled="index === 0" @click="step(-1)">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
@@ -73,11 +77,11 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="panel-body" :class="[shownDevice, theme]">
-        <div class="frame" :class="shownDevice">
+      <div class="panel-body" :class="theme">
+        <div class="frame" :class="shown.kind" :style="{ aspectRatio: String(shown.ratio) }">
           <div v-if="!loaded && !failed" class="skeleton" />
           <p v-if="failed" class="missing">This view could not be loaded.</p>
-          <img v-show="loaded" :key="src" :src="src" :alt="`${state.screenId} ${state.screenName}: ${state.label}, ${shownDevice}, ${theme}`" @load="loaded = true" @error="failed = true" />
+          <img v-show="loaded" :key="src" :src="src" :alt="`${state.screenId} ${state.screenName}: ${state.label}, ${shown.label}, ${theme}`" @load="loaded = true" @error="failed = true" />
         </div>
       </div>
     </aside>
@@ -103,8 +107,7 @@ onBeforeUnmount(() => {
 .panel-body.dark { background: var(--n-950); }
 .frame { position: relative; width: 100%; border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid var(--n-200); box-shadow: var(--shadow-sm); }
 .panel-body.dark .frame { border-color: #232E3B; background: var(--n-950); }
-.frame.web { aspect-ratio: 1440 / 900; }
-.frame.mobile { width: 390px; max-width: 100%; aspect-ratio: 390 / 844; border-radius: 24px; }
+.frame.phone { width: 390px; max-width: 100%; border-radius: 24px; }
 .frame img { display: block; width: 100%; height: 100%; }
 .skeleton { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(152, 164, 179, 0.18) 50%, transparent 70%) var(--n-100); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
 .panel-body.dark .skeleton { background-color: #141D28; }

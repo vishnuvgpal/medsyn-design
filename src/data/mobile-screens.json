@@ -1,0 +1,1792 @@
+[
+ {
+  "name": "Sign-in and onboarding",
+  "screens": [
+   {
+    "id": "A1",
+    "name": "Sign in",
+    "states": [
+     {
+      "id": "a1-default",
+      "label": "Default",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a1-email-format-error",
+      "label": "Email format error",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a1-wrong-email-or-password",
+      "label": "Wrong email or password",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a1-signing-in",
+      "label": "Signing in",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a1-offline",
+      "label": "Offline",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a1-account-uses-google-sign-in",
+      "label": "Account uses Google sign-in",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a1-google-sign-in-in-progress",
+      "label": "Google sign-in in progress",
+      "views": [
+       "android"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A10",
+    "name": "Link Google to an existing account",
+    "states": [
+     {
+      "id": "a10-confirm",
+      "label": "Confirm",
+      "views": [
+       "android"
+      ]
+     },
+     {
+      "id": "a10-enter-current-password",
+      "label": "Enter current password",
+      "views": [
+       "android"
+      ]
+     },
+     {
+      "id": "a10-wrong-password",
+      "label": "Wrong password",
+      "views": [
+       "android"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A2",
+    "name": "Forgot password",
+    "states": [
+     {
+      "id": "a2-enter-email",
+      "label": "Enter email",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a2-email-format-error",
+      "label": "Email format error",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a2-sending",
+      "label": "Sending",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a2-link-sent",
+      "label": "Link sent",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a2-could-not-send",
+      "label": "Could not send",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A9",
+    "name": "Reset password (from the email link)",
+    "states": [
+     {
+      "id": "a9-checking-the-link",
+      "label": "Checking the link",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a9-default",
+      "label": "Default",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a9-too-short",
+      "label": "Too short",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a9-do-not-match",
+      "label": "Do not match",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a9-saving",
+      "label": "Saving",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a9-link-expired",
+      "label": "Link expired",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a9-password-changed",
+      "label": "Password changed",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A3",
+    "name": "Create account",
+    "states": [
+     {
+      "id": "a3-default",
+      "label": "Default",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a3-field-errors",
+      "label": "Field errors",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a3-creating",
+      "label": "Creating",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a3-google-sign-up-in-progress",
+      "label": "Google sign-up in progress",
+      "views": [
+       "android"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A8",
+    "name": "Set MedSyn password (after Google)",
+    "states": [
+     {
+      "id": "a8-empty",
+      "label": "Empty",
+      "views": [
+       "android"
+      ]
+     },
+     {
+      "id": "a8-too-short",
+      "label": "Too short",
+      "views": [
+       "android"
+      ]
+     },
+     {
+      "id": "a8-do-not-match",
+      "label": "Do not match",
+      "views": [
+       "android"
+      ]
+     },
+     {
+      "id": "a8-saving",
+      "label": "Saving",
+      "views": [
+       "android"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A6",
+    "name": "Profile setup",
+    "states": [
+     {
+      "id": "a6-default",
+      "label": "Default",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a6-field-errors",
+      "label": "Field errors",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a6-saving",
+      "label": "Saving",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A5",
+    "name": "Access code",
+    "states": [
+     {
+      "id": "a5-empty-button-off",
+      "label": "Empty, button off",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a5-entered",
+      "label": "Entered",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a5-checking",
+      "label": "Checking",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a5-invalid-code",
+      "label": "Invalid code",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a5-code-switched-off",
+      "label": "Code switched off",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a5-email-already-used-this-code",
+      "label": "Email already used this code",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "a5-accepted",
+      "label": "Accepted",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "K2",
+    "name": "Keyboard open",
+    "states": [
+     {
+      "id": "k2-sign-in-email-focused",
+      "label": "Sign in, email focused",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "k2-access-code-typing",
+      "label": "Access code, typing",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Chat",
+  "screens": [
+   {
+    "id": "C1",
+    "name": "New chat",
+    "states": [
+     {
+      "id": "c1-default",
+      "label": "Default",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c1-typing",
+      "label": "Typing",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c1-with-attachment",
+      "label": "With attachment",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c1-offline",
+      "label": "Offline",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c1-first-time-all-set-message",
+      "label": "First time: all set message",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "name": "Conversation",
+    "states": [
+     {
+      "id": "c2-waiting",
+      "label": "Waiting",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-thinking",
+      "label": "Thinking",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-complete",
+      "label": "Complete",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-failed-with-retry",
+      "label": "Failed, with Retry",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-question-with-attached-documents",
+      "label": "Question with attached documents",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-reading-attached-documents",
+      "label": "Reading attached documents",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-non-medical-question",
+      "label": "Non-medical question",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-scrolled-up-jump-to-latest",
+      "label": "Scrolled up, jump to latest",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-follow-up-turn",
+      "label": "Follow-up turn",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-scrolled-to-the-answer-and-key-points",
+      "label": "Scrolled to the answer and key points",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-scrolled-to-the-key-points-and-table",
+      "label": "Scrolled to the key points and table",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-scrolled-to-the-table-and-cautions",
+      "label": "Scrolled to the table and cautions",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c2-scrolled-to-the-end-sources-and-follow-ups",
+      "label": "Scrolled to the end, sources and follow-ups",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C15",
+    "name": "Summarise this chat",
+    "states": [
+     {
+      "id": "c15-being-written",
+      "label": "Being written",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c15-summary",
+      "label": "Summary",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c15-could-not-be-written",
+      "label": "Could not be written",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C9",
+    "name": "Menu (history and usage)",
+    "states": [
+     {
+      "id": "c9-history-filled",
+      "label": "History filled",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c9-empty-history",
+      "label": "Empty history",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c9-patients-and-evidence-folded",
+      "label": "Patients and Evidence folded",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c9-loading-history",
+      "label": "Loading history",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c9-usage-low",
+      "label": "Usage low",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c9-renaming-a-chat",
+      "label": "Renaming a chat",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c9-delete-a-chat-confirm",
+      "label": "Delete a chat: confirm",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c9-menu-scrolled-down",
+      "label": "Menu scrolled down",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C3",
+    "name": "Conversation files panel",
+    "states": [
+     {
+      "id": "c3-documents",
+      "label": "Documents",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c3-uploading-and-failed",
+      "label": "Uploading and failed",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c3-no-documents-yet",
+      "label": "No documents yet",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C6",
+    "name": "Composer",
+    "states": [
+     {
+      "id": "c6-several-lines",
+      "label": "Several lines",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c6-several-attachments",
+      "label": "Several attachments",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c6-uploading",
+      "label": "Uploading",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c6-upload-failed",
+      "label": "Upload failed",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c6-refused-scanned-pdf-too-long",
+      "label": "Refused: scanned PDF too long",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c6-refused-file-too-large",
+      "label": "Refused: file too large",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c6-refused-file-type",
+      "label": "Refused: file type",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c6-answer-in-progress",
+      "label": "Answer in progress",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C11",
+    "name": "Search evidence",
+    "states": [
+     {
+      "id": "c11-open-recent-chats",
+      "label": "Open, recent chats",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c11-results",
+      "label": "Results",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c11-searching",
+      "label": "Searching",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c11-no-results",
+      "label": "No results",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C8",
+    "name": "Answer mode picker",
+    "states": [
+     {
+      "id": "c8-open-researcher-selected",
+      "label": "Open, Researcher selected",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c8-professional-selected",
+      "label": "Professional selected",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C7",
+    "name": "Attach menu",
+    "states": [
+     {
+      "id": "c7-open",
+      "label": "Open",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c7-at-the-10-file-limit",
+      "label": "At the 10 file limit",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C10",
+    "name": "Chat actions",
+    "states": [
+     {
+      "id": "c10-chat-row-long-press",
+      "label": "Chat row, long press",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c10-answer-long-press",
+      "label": "Answer, long press",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C12",
+    "name": "Copy and share answer",
+    "states": [
+     {
+      "id": "c12-copied",
+      "label": "Copied",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "c12-share-sheet",
+      "label": "Share sheet",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "K1",
+    "name": "Keyboard open",
+    "states": [
+     {
+      "id": "k1-new-chat-typing",
+      "label": "New chat, typing",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "k1-follow-up-typing",
+      "label": "Follow-up, typing",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "k1-search-evidence-typing",
+      "label": "Search evidence, typing",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Settings",
+  "screens": [
+   {
+    "id": "T2",
+    "name": "Profile",
+    "states": [
+     {
+      "id": "t2-view",
+      "label": "View",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "t2-editing",
+      "label": "Editing",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "t2-field-errors",
+      "label": "Field errors",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "t2-saving",
+      "label": "Saving",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "t2-saved",
+      "label": "Saved",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "t2-appearance-dark",
+      "label": "Appearance: dark",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "T5",
+    "name": "Subscription",
+    "states": [
+     {
+      "id": "t5-active",
+      "label": "Active",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "t5-no-active-access",
+      "label": "No active access",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "T7",
+    "name": "Delete account",
+    "states": [
+     {
+      "id": "t7-entry-in-settings",
+      "label": "Entry in Settings",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "t7-confirm",
+      "label": "Confirm",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "t7-could-not-delete",
+      "label": "Could not delete",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ],
+    "tag": "Designed, backend not built"
+   },
+   {
+    "id": "T8",
+    "name": "Log out",
+    "states": [
+     {
+      "id": "t8-account-menu-open",
+      "label": "Account menu open",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "t8-confirm",
+      "label": "Confirm",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "T9",
+    "name": "Legal and about",
+    "states": [
+     {
+      "id": "t9-list",
+      "label": "List",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "t9-terms",
+      "label": "Terms",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "t9-privacy",
+      "label": "Privacy",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "App shell",
+  "screens": [
+   {
+    "id": "S1",
+    "name": "App launch",
+    "states": [
+     {
+      "id": "s1-splash",
+      "label": "Splash",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "s1-checking-your-session",
+      "label": "Checking your session",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S2",
+    "name": "Update required and maintenance",
+    "states": [
+     {
+      "id": "s2-update-required",
+      "label": "Update required",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "s2-maintenance",
+      "label": "Maintenance",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ],
+    "tag": "Designed, backend not built"
+   },
+   {
+    "id": "S3",
+    "name": "No connection",
+    "states": [
+     {
+      "id": "s3-offline-banner-chat-composer-disabled",
+      "label": "Offline banner (chat, composer disabled)",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "s3-back-online",
+      "label": "Back online",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S3b",
+    "name": "Offline, chat not saved on this phone",
+    "states": [
+     {
+      "id": "s3b-chat-not-available-offline",
+      "label": "Chat not available offline",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S4",
+    "name": "Error pages",
+    "states": [
+     {
+      "id": "s4-something-went-wrong-conversation-could-not-load",
+      "label": "Something went wrong (conversation could not load)",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "s4-server-unavailable",
+      "label": "Server unavailable",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S5",
+    "name": "Session expired",
+    "states": [
+     {
+      "id": "s5-signed-out-dialog",
+      "label": "Signed out dialog",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S6",
+    "name": "Permission prompts",
+    "states": [
+     {
+      "id": "s6-microphone",
+      "label": "Microphone",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "s6-camera",
+      "label": "Camera",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S7",
+    "name": "Toast",
+    "states": [
+     {
+      "id": "s7-success",
+      "label": "Success",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "s7-error-with-retry",
+      "label": "Error, with Retry",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S8",
+    "name": "Confirm dialog",
+    "states": [
+     {
+      "id": "s8-normal-log-out",
+      "label": "Normal (log out)",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Patients",
+  "screens": [
+   {
+    "id": "P1",
+    "name": "Patients list",
+    "states": [
+     {
+      "id": "p1-list",
+      "label": "List",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p1-more-patients-than-the-menu-shows",
+      "label": "More patients than the menu shows",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p1-no-patients-yet",
+      "label": "No patients yet",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p1-loading",
+      "label": "Loading",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p1-search-patients-open",
+      "label": "Search patients: open",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p1-search-patients-results",
+      "label": "Search patients: results",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p1-search-patients-no-match",
+      "label": "Search patients: no match",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "name": "New patient",
+    "states": [
+     {
+      "id": "p2-form",
+      "label": "Form",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p2-field-errors",
+      "label": "Field errors",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p2-saving",
+      "label": "Saving",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P3",
+    "name": "Patient detail",
+    "states": [
+     {
+      "id": "p3-chats-tab",
+      "label": "Chats tab",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p3-reports-tab",
+      "label": "Reports tab",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p3-visit-notes-tab",
+      "label": "Visit notes tab",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p3-reports-empty",
+      "label": "Reports empty",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p3-visit-notes-empty",
+      "label": "Visit notes empty",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p3-chats-empty",
+      "label": "Chats empty",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "name": "Edit patient",
+    "states": [
+     {
+      "id": "p4-form",
+      "label": "Form",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P5",
+    "name": "Report upload",
+    "states": [
+     {
+      "id": "p5-uploading",
+      "label": "Uploading",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p5-reading-the-report",
+      "label": "Reading the report",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p5-failed-with-retry",
+      "label": "Failed, with Retry",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p5-refused-wrong-type-or-too-large",
+      "label": "Refused: wrong type or too large",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p5-delete-confirm",
+      "label": "Delete confirm",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P6",
+    "name": "Report viewer",
+    "states": [
+     {
+      "id": "p6-pdf",
+      "label": "PDF",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p6-image",
+      "label": "Image",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p6-loading",
+      "label": "Loading",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p6-failed",
+      "label": "Failed",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P7",
+    "name": "Add visit note",
+    "states": [
+     {
+      "id": "p7-empty",
+      "label": "Empty",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p7-delete-confirm",
+      "label": "Delete confirm",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P8",
+    "name": "Patient chat",
+    "states": [
+     {
+      "id": "p8-with-patient-context",
+      "label": "With patient context",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P11",
+    "name": "Transcribe a consultation",
+    "states": [
+     {
+      "id": "p11-microphone-permission",
+      "label": "Microphone permission",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p11-microphone-blocked",
+      "label": "Microphone blocked",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p11-recording",
+      "label": "Recording",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p11-paused",
+      "label": "Paused",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p11-minimised",
+      "label": "Minimised",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p11-turning-into-text",
+      "label": "Turning into text",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p11-failed",
+      "label": "Failed",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p11-review-before-saving",
+      "label": "Review before saving",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p11-discard-confirm",
+      "label": "Discard confirm",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P11b",
+    "name": "Recording interruptions",
+    "states": [
+     {
+      "id": "p11b-paused-by-a-phone-call",
+      "label": "Paused by a phone call",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p11b-back-from-the-background-still-recording",
+      "label": "Back from the background, still recording",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P15",
+    "name": "Report reading failed",
+    "states": [
+     {
+      "id": "p15-could-not-read-this-file",
+      "label": "Could not read this file",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P16",
+    "name": "Patient context",
+    "states": [
+     {
+      "id": "p16-default",
+      "label": "Default",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p16-empty-patient",
+      "label": "Empty patient",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p16-visit-note-opened-over-the-chat",
+      "label": "Visit note opened over the chat",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p16-report-opened-over-the-chat",
+      "label": "Report opened over the chat",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P17",
+    "name": "Patient chat empty",
+    "states": [
+     {
+      "id": "p17-new-chat",
+      "label": "New chat",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P18",
+    "name": "Patient chat waiting",
+    "states": [
+     {
+      "id": "p18-waiting",
+      "label": "Waiting",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P19",
+    "name": "Patient chat failed",
+    "states": [
+     {
+      "id": "p19-failed-with-retry",
+      "label": "Failed, with Retry",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P21",
+    "name": "Delete patient",
+    "states": [
+     {
+      "id": "p21-confirm",
+      "label": "Confirm",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P22",
+    "name": "Edit visit note",
+    "states": [
+     {
+      "id": "p22-form",
+      "label": "Form",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "P23",
+    "name": "Patient pop-up",
+    "states": [
+     {
+      "id": "p23-chats",
+      "label": "Chats",
+      "views": [
+       "android",
+       "ios"
+      ]
+     },
+     {
+      "id": "p23-no-chats-yet",
+      "label": "No chats yet",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S4",
+    "name": "Error pages",
+    "states": [
+     {
+      "id": "s4-patient-not-found",
+      "label": "Patient not found",
+      "views": [
+       "android",
+       "ios"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
